@@ -1,0 +1,59 @@
+---
+slug: alibaba-qwen-4-35b-a3b
+name: Qwen4-35B-A3B
+provider: alibaba
+releaseDate: 2026-12-04
+contextWindow: 1000000
+modalities: [text]
+availability: [open-weights]
+strengths: [open-weights, cost-efficiency, long-context]
+officialDocs: https://huggingface.co/Qwen
+tweetIds: []
+benchmarks: []
+---
+
+## When to reach for Qwen4-35B-A3B
+
+Qwen4-35B-A3B (December 4, 2026) is the first open-weight model of Alibaba's
+Qwen 4 generation. It is a sparse mixture-of-experts model released under
+**Apache 2.0**, sitting below the API-only
+[Qwen4-Max](/models/alibaba-qwen-4-max).
+
+- Self-hosting and on-prem work where you want a current Qwen 4 model you can
+  download, fine-tune and run without usage restrictions.
+- Long inputs on your own hardware: a context window of up to one million tokens.
+- Cheap local inference: only a few billion parameters are active per token, so
+  it runs on modest hardware. Day-one support in llama.cpp and Ollama has been
+  reported.
+
+[Qwen3.8-27B](/models/alibaba-qwen-3-8-27b) remains available. Alibaba has not
+announced an open-weight Qwen4-27B, so this model is not marked as replacing it.
+
+## Specs
+
+- **Model ID:** `Qwen/Qwen4-35B-A3B` on Hugging Face (also on ModelScope).
+- **Architecture:** mixture-of-experts, about 35B total parameters. The active
+  count is reported as about 3B in most coverage; one report citing the model
+  card gives about 3.8B, plus a separate embedding table.
+- **Context:** up to 1,000,000 tokens.
+- **Licence:** Apache 2.0 (open weights), in BF16 and FP8.
+- **Release date:** Qwen's announcement is dated December 4 (China time); some
+  outlets give December 3, US time.
+
+> No per-token pricing: you host it. Hosted-inference rates vary by provider.
+>
+> **These specs come from third parties.** Alibaba's model card and blog could
+> not be reached from the environment that wrote this page. The values above are
+> where several independent reports agree (Pandaily, Emergent, Sulat,
+> TechResearchOnline). Coverage describes the model as natively multimodal, but
+> its input types could not be confirmed, so only text is listed.
+
+## Benchmark notes
+
+**No benchmarks are recorded.** Artificial Analysis scores it 25 on its
+Intelligence Index, which is not a tracked benchmark.
+
+## Official resources
+
+- [Qwen on Hugging Face](https://huggingface.co/Qwen)
+- [Qwen](https://qwen.ai)
