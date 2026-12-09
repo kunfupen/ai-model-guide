@@ -1,0 +1,60 @@
+---
+slug: meta-muse-ember-1-1
+name: Muse Ember 1.1
+provider: meta
+releaseDate: 2026-12-08
+contextWindow: 1048576
+modalities: [text, vision]
+pricing:
+  inputPer1M: 0.07
+  outputPer1M: 0.35
+availability: [api, vertex]
+strengths: [speed, cost-efficiency, agentic-tasks, long-context]
+officialDocs: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/meta/muse-ember-1-0
+tweetIds: []
+benchmarks: []
+---
+
+## When to reach for Muse Ember 1.1
+
+Muse Ember 1.1 (December 8, 2026) is the updated small model in Meta's Muse
+family. It replaces [Muse Ember 1.0](/models/meta-muse-ember-1-0) for
+high-volume agent subtasks such as tool calls, routing, extraction and coding
+steps. It costs **30% less** and scores higher.
+
+- The cheap step in an agent pipeline: **$0.07 / $0.35 per 1M**, below
+  [Claude Haiku 5.5](/models/anthropic-claude-haiku-5-5) and
+  [GPT-6 Luna](/models/openai-gpt-6-luna) on headline price.
+- Meta reports 40.8 on the Artificial Analysis Intelligence Index at maximum
+  reasoning effort, up from 36.1 for Ember 1.0.
+- Long inputs on a budget: a 1M-token context, with no extra charge for long
+  prompts (Ember 1.0 had a higher tier above 200K).
+
+It is still a different model from [Muse Glimmer](/models/meta-muse-glimmer),
+Meta's small *open-weight* model.
+
+## Specs & cost
+
+- **Model ID:** `muse-ember-1.1`.
+- **Context:** 1,048,576 tokens in, up to 524,288 out.
+- **Inputs:** text and image are confirmed. Some coverage also lists audio and
+  video input, which other sources don't, so they are not listed here.
+- **Pricing:** $0.07 / 1M input, $0.35 / 1M output, $0.002 / 1M cached input.
+  It is **free on the Meta Model API until December 15, 2026**, and paid rates
+  start December 16.
+- **Availability:** the Meta Model API and Muse Code, plus Google Cloud,
+  Cloudflare, Oracle, OpenRouter, Vercel and others. No open weights.
+
+> **These specs come from third parties.** Meta's own docs could not be read
+> from the environment that wrote this page. The model ID, context window and
+> price above are where several independent reports agree (MarkTechPost,
+> Dataconomy, DataStudios, ExplainX).
+
+## Benchmark notes
+
+**No benchmarks are recorded.** The Artificial Analysis Intelligence Index score
+(40.8) is outside this catalog's tracked set.
+
+## Official resources
+
+- [Muse Ember on Google Cloud](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/meta/muse-ember-1-0)

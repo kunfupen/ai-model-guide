@@ -1,0 +1,58 @@
+---
+slug: zhipu-glm-5-4
+name: GLM-5.4
+provider: zhipu
+releaseDate: 2026-12-02
+contextWindow: 1000000
+modalities: [text, vision]
+pricing:
+  inputPer1M: 1.4
+  outputPer1M: 4.4
+availability: [api]
+strengths: [coding, agentic-workflows, reasoning]
+officialDocs: https://docs.z.ai/guides/overview/pricing
+tweetIds: []
+benchmarks: []
+---
+
+## When to reach for GLM-5.4
+
+GLM-5.4 (API launch December 2, 2026) is Z.ai's new flagship. It replaces
+[GLM-5.3](/models/zhipu-glm-5-3). Z.ai describes it as its first **looped**
+model, which runs some layers twice to get more out of the same parameters.
+
+- Coding agents and long-horizon tool use, the same jobs as GLM-5.3, at the
+  same API price.
+- Tunable reasoning: a `reasoning_effort` setting with low, high and max levels.
+- Mixed inputs: it takes images as well as text.
+
+Z.ai warns that it can **overthink**, writing very long reasoning chains, so
+cap reasoning effort for routine work.
+
+The model first appeared on November 23 inside Z.ai's own products (GLM Coding
+Plan, ZCode and Z.ai Chat). The API opened on December 2, which is the date
+used here.
+
+## Specs & cost
+
+- **Model ID:** `glm-5.4`.
+- **Context:** 1M tokens, with up to about 128K output tokens. Listings give
+  128,000 or 131,072.
+- **Pricing:** $1.40 / 1M input, $0.26 / 1M cached input, $4.40 / 1M output.
+  That is the same rate as GLM-5.3's API. Third-party hosts charge differently.
+- **Weights:** open-weight status not confirmed. It is listed as API-only until
+  it is.
+
+> **These specs come from third parties.** Z.ai's docs could not be read from
+> the environment that wrote this page. The model ID, context window and price
+> are where several independent reports agree (OpenRouter, Opper, AlphaSignal,
+> i10x).
+
+## Benchmark notes
+
+**No benchmarks are recorded.** No figure on a tracked benchmark could be traced
+to Z.ai's own launch table.
+
+## Official resources
+
+- [Z.ai pricing](https://docs.z.ai/guides/overview/pricing)
