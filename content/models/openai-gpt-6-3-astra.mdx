@@ -1,0 +1,59 @@
+---
+slug: openai-gpt-6-3-astra
+name: GPT-6.3 Astra
+provider: openai
+releaseDate: 2026-12-11
+contextWindow: 1050000
+modalities: [text, vision, audio, video]
+pricing:
+  inputPer1M: 8
+  outputPer1M: 40
+availability: [api, chatgpt]
+strengths: [reasoning, coding, agentic-tasks, multimodal]
+officialDocs: https://developers.openai.com/api/docs/models/gpt-6.3-astra
+tweetIds: []
+benchmarks: []
+---
+
+## When to reach for GPT-6.3 Astra
+
+GPT-6.3 Astra (December 11, 2026) is OpenAI's new flagship. It replaces
+[GPT-6.2 Astra](/models/openai-gpt-6-2-astra) less than a month after that
+model launched, at the **same $8 / $40 price**. GPT-6.2 got mixed reviews from
+early testers. OpenAI pitches 6.3 at coding, visual design and professional
+work, and says it is more economical to run.
+
+- The hardest reasoning and coding work in OpenAI's line-up.
+- Native audio and video input: it can process motion and sound directly,
+  which earlier Astra models could not.
+- For most everyday agentic coding,
+  [GPT-6.2 Sol](/models/openai-gpt-6-2-sol) is still the cheaper choice at
+  $2 / $10.
+
+## Specs & cost
+
+- **Model ID:** `gpt-6.3-astra`, confirmed in OpenAI's own OpenAPI spec.
+- **Context:** 1,050,000 tokens (922K max input), up to 128K output.
+- **Inputs:** text, image, audio and video.
+- **Pricing:** $8 / 1M input, $40 / 1M output, $0.40 / 1M cached input. Above
+  272K input tokens the whole request is billed at $16 input, $0.80 cached and
+  $60 output per 1M.
+- **Availability:** the OpenAI API, plus ChatGPT and Codex for Plus, Pro,
+  Business, Edu and Enterprise users.
+
+> **The price, context and input types come from third parties.** OpenAI's docs
+> and pricing pages could not be reached from the environment that wrote this
+> page. Several independent sources agree on them (OpenRouter, Pydantic's model
+> registry, BenchLeader, MixRoute, DEV Community). Only the model ID was checked
+> against an OpenAI source.
+
+## Benchmark notes
+
+**No benchmarks are recorded yet.** OpenAI's launch claims, including a reported
+25% speed gain, have not been independently tested, and no figure on a tracked
+benchmark could be traced to OpenAI's launch table.
+
+## Official resources
+
+- [GPT-6.3 Astra model docs](https://developers.openai.com/api/docs/models/gpt-6.3-astra)
+- [OpenAI API models](https://developers.openai.com/api/docs/models)
