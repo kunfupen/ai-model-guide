@@ -1,0 +1,56 @@
+---
+slug: google-gemini-helium
+name: Gemini Helium
+provider: google
+releaseDate: 2026-12-18
+contextWindow: 1048576
+modalities: [text, vision]
+pricing:
+  inputPer1M: 1.5
+  outputPer1M: 7.5
+availability: [api, gemini-app]
+strengths: [coding, agentic-tasks, cost-efficiency, speed, long-context]
+officialDocs: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/
+tweetIds: []
+benchmarks: []
+---
+
+## When to reach for Gemini Helium
+
+Gemini Helium (December 18, 2026) is Google's fast, low-cost workhorse model.
+It replaces [Gemini 4 Hydrogen](/models/google-gemini-4-hydrogen) a month after
+that model launched, at the **same $1.50 / $7.50 price**. Google says it matches
+Hydrogen's top intelligence score while using **over 40% fewer output tokens**,
+so the same job costs less.
+
+- High-volume coding and agent work: bug fixes, code review and other subtasks
+  run alongside a larger planner model. In Antigravity, several Helium instances
+  can work under one [Gemini 4 Carbon](/models/google-gemini-4-carbon) or
+  [Gemini 4 Neon](/models/google-gemini-4-neon) plan.
+- Cutting the cost of coding tasks: Google claims 20–30% savings on some.
+- The default model behind the new Gemini agent, with a free API tier.
+
+## Specs & cost
+
+- **Model ID:** reported as `gemini-helium` by API listings.
+- **Context:** 1,048,576 tokens, with up to 65,536 output tokens per listings.
+- **Pricing:** $1.50 / 1M input, $7.50 / 1M output, the same as Hydrogen.
+  Because it uses fewer output tokens per task, the cost per task is lower.
+- **Availability:** the Gemini API, Google AI Studio, Antigravity, Gemini for
+  business, the Gemini app, and AI Mode in Search for AI Pro and Ultra
+  subscribers.
+
+> **Partly third-party.** Google's launch post gives the price and the 1M
+> context. The exact token count, output limit and model ID come from API
+> listings (OpenRouter, Artificial Analysis), because Google's docs could not be
+> read from the environment that wrote this page. One listing shows a $1.10
+> input price. That conflicts with Google's own figure and is not used.
+
+## Benchmark notes
+
+**No benchmarks are recorded.** Google's comparison with Hydrogen is internal
+testing on its own intelligence score, which is not a tracked benchmark.
+
+## Official resources
+
+- [Gemini Helium: fast AI for high-volume workloads](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)
