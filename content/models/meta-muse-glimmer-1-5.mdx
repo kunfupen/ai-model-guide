@@ -1,0 +1,53 @@
+---
+slug: meta-muse-glimmer-1-5
+name: Muse Glimmer 1.5
+provider: meta
+releaseDate: 2026-12-18
+contextWindow: 1048576
+modalities: [text, vision]
+availability: [open-weights]
+strengths: [open-weights, agentic-workflows, on-device, long-context]
+officialDocs: https://dev.meta.ai/docs/muse-glimmer
+tweetIds: []
+benchmarks: []
+---
+
+## When to reach for Muse Glimmer 1.5
+
+Muse Glimmer 1.5 (December 18, 2026) is Meta's updated small open-weight model,
+released under **Apache 2.0**. It replaces [Muse Glimmer](/models/meta-muse-glimmer)
+and keeps the same ~30B footprint, but the context window grows **eightfold, to
+about 1M tokens**.
+
+- Local coding and agent work on your own hardware: Meta says it runs offline
+  on a Mac with 32 GB of memory, and on a single 24 GB graphics card.
+- Long-context work without a hosted API, using the new 4-bit KV cache to fit
+  the full window in 32 GB.
+- Projects that need a permissive licence with no usage rider.
+
+## Specs & licence
+
+- **Architecture:** dense, about 29.6B parameters including a ~1.8B vision
+  encoder.
+- **Context:** 1,048,576 tokens, up from 131,072 in Glimmer 1.0.
+- **Inputs:** text and image. Coverage says video input was added, but that
+  isn't confirmed by more than one source, so it isn't listed.
+- **Weights:** Apache 2.0 on Hugging Face under `meta-models`, including
+  quantization-aware NVFP4 and INT4 checkpoints. The exact name of the base repo
+  differs between sources, so none is given here.
+
+> No per-token pricing: you host it.
+>
+> **These specs come from third parties.** Meta's docs and Hugging Face could
+> not be read from the environment that wrote this page. The values above are
+> where several independent reports agree (The Decoder, MACCUS, Agentpedia,
+> TheTechHacker).
+
+## Benchmark notes
+
+**No benchmarks are recorded.** No score on a tracked benchmark could be traced
+to Meta's own launch material.
+
+## Official resources
+
+- [Muse Glimmer on the Meta Model API docs](https://dev.meta.ai/docs/muse-glimmer)
