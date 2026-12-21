@@ -1,0 +1,102 @@
+---
+slug: anthropic-claude-opus-5-6
+name: Claude Opus 5.6
+provider: anthropic
+releaseDate: 2026-12-21
+contextWindow: 1000000
+modalities: [text, vision]
+pricing:
+  inputPer1M: 4
+  outputPer1M: 20
+availability: [api, claude-ai, bedrock, vertex, azure]
+strengths: [coding, agentic-tasks, reasoning, vision]
+officialDocs: https://platform.claude.com/docs/en/models/opus-5-6/overview
+tweetIds: []
+benchmarks:
+  - name: Terminal-Bench 4.1
+    score: 73.0
+    max: 100
+    source: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+    reportedBy: vendor
+  - name: Terminal-Bench-Science 0.1
+    score: 79.3
+    max: 100
+    source: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+    reportedBy: vendor
+---
+
+## When to reach for Claude Opus 5.6
+
+Claude Opus 5.6 (December 21, 2026) replaces
+[Claude Opus 5.5](/models/anthropic-claude-opus-5-5) as Anthropic's default
+model. The docs say to **start with Opus 5.6 for most workloads**, and to use
+[Claude Fable 5.2](/models/anthropic-claude-fable-5-2) only when Opus 5.6 at
+higher effort still falls short.
+
+- **Same price as Opus 5.5.** $4 / $20 per 1M, half of Fable 5.2's $8 / $40.
+- Long-running agentic coding and knowledge work: multihour autonomous coding
+  agents, large refactors, complex systems engineering and computer use.
+- **Vision-heavy work.** Anthropic says the biggest gains are in vision and
+  spatial awareness: building simulations and visualizations, front-end work,
+  reading dense charts and documents, and producing 3D models.
+- In Anthropic's launch table it beats Fable 5.2 on most rows, including
+  Terminal-Bench 4.1 (73.0 vs 68.0) and Terminal-Bench-Science 0.1 (79.3 vs
+  74.6).
+
+## Before you migrate
+
+Opus 5.6 accepts the same thinking, effort and tool-choice settings as Opus 5.5,
+but Anthropic lists several breaking changes:
+
+- **30-day data retention is required** unless your organization is eligible
+  for zero data retention. On the Claude API, a request that doesn't meet this
+  returns 400.
+- **Editing earlier turns returns an error by default.** Keep conversations
+  append-only.
+- **Structured outputs can stop without matching your schema**, with the new
+  stop reason `schema_enforcement_failed`. Most nonstandard schema keywords now
+  return an error.
+- **Computer use on Amazon Bedrock** now needs the computer toolset.
+- **Some MCP server names are rejected**, for example ones with a colon such as
+  `localhost:8080`.
+- **Thinking summaries arrive after the reasoning ends**, so a UI that streams
+  them live needs another progress indicator.
+- The 300K-token extended batch output isn't available.
+
+## Specs & cost
+
+- **Model ID:** `claude-opus-5-6` on the Claude API, Claude Platform on AWS,
+  Google Cloud and Microsoft Foundry; `global.anthropic.claude-opus-5-6` on
+  Bedrock. On Foundry it needs the "Hosted on Anthropic" option.
+- **Context:** 1M tokens, up to 128K output.
+- **Thinking:** adaptive and always on. Default effort `medium`.
+- **Knowledge cutoff:** October 2026.
+- **Pricing:** $4 / 1M input, $20 / 1M output. Cache writes are $5 (5-minute)
+  or $8 (1-hour), cache reads $0.20, and the Batch API is 50% off. Fast mode
+  costs more.
+- **Retirement:** not sooner than December 21, 2027.
+
+## Benchmark notes
+
+Both entries come from Anthropic's launch table, at each model's highest effort
+setting.
+
+- **Terminal-Bench 4.1 (73.0)** is a newer version than the Terminal-Bench 4.0
+  most of this catalog records, so it is a separate entry and the two are not
+  comparable. On the same table, Opus 5.5 scores 69.2, Fable 5.2 68.0 and
+  GPT-6.3 Astra 67.3.
+- **Terminal-Bench-Science 0.1 (79.3)** is the top score in this catalog, ahead
+  of Fable 5.2 (74.6) and, in Anthropic's table, GPT-6.3 Astra (78.9).
+
+Anthropic also reports FrontierCode 2.0 Main (57.6%, xhigh effort), the
+Artificial Analysis Intelligence Index v5.1 (65), Harvey LAB 2.0 (2219 Elo),
+AutomationBench 1.5 (63.0%, behind Gemini 4 Neon's 71.0%) and others. These
+benchmarks are not tracked here. No SWE-bench Verified or GPQA Diamond figure
+was published.
+
+## Official resources
+
+- [Claude Opus 5.6 overview](https://platform.claude.com/docs/en/models/opus-5-6/overview)
+- [What's new in Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6)
+- [Migration guide](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide)
+- [Announcement](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
