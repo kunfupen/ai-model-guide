@@ -1,0 +1,94 @@
+---
+slug: anthropic-claude-sonnet-5-6
+name: Claude Sonnet 5.6
+provider: anthropic
+releaseDate: 2026-12-21
+contextWindow: 1000000
+modalities: [text, vision]
+pricing:
+  inputPer1M: 2
+  outputPer1M: 10
+availability: [api, claude-ai, bedrock, vertex, azure]
+strengths: [coding, agentic-tasks, speed, cost-efficiency]
+officialDocs: https://platform.claude.com/docs/en/models/sonnet-5-6/overview
+tweetIds: []
+benchmarks:
+  - name: Terminal-Bench 4.1
+    score: 67.9
+    max: 100
+    source: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+    reportedBy: vendor
+  - name: Terminal-Bench-Science 0.1
+    score: 74.9
+    max: 100
+    source: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+    reportedBy: vendor
+---
+
+## When to reach for Claude Sonnet 5.6
+
+Claude Sonnet 5.6 (December 21, 2026) is Anthropic's mid-tier model, "the best
+combination of speed and intelligence". It replaces
+[Claude Sonnet 5.5](/models/anthropic-claude-sonnet-5-5) at the same price, and
+it is now the default model for Free users on claude.ai.
+
+- Well-scoped coding, agent and enterprise workloads: bug fixes, targeted code
+  generation, data analysis and agentic tool use.
+- High-volume production work. Anthropic says it is more dependable on this
+  kind of work than Sonnet 5.5.
+- Half the price of [Claude Opus 5.6](/models/anthropic-claude-opus-5-6), which
+  is Anthropic's recommended default for harder work.
+
+## Before you migrate
+
+**Same price, but not a drop-in swap.** Anthropic lists these breaking changes
+from Sonnet 5.5:
+
+- **Thinking can't be disabled.** It is always on, and responses can start
+  with thinking blocks. If you ran Sonnet 5.5 without thinking, Anthropic
+  suggests `low` effort and a higher `max_tokens`.
+- **Default effort drops to `medium`** from Sonnet 5.5's `high`. Test several
+  levels and set one explicitly.
+- **Editing earlier turns returns an error by default.**
+- **Structured outputs can stop without matching your schema**, with the new
+  stop reason `schema_enforcement_failed`. Most nonstandard schema keywords now
+  return an error.
+- **Computer use requires the toolset**, and the advisor tool accepts fewer
+  advisors.
+- **Some MCP server names are rejected**, for example ones with a colon.
+- The 300K-token extended batch output isn't available.
+
+## Specs & cost
+
+- **Model ID:** `claude-sonnet-5-6` (`global.anthropic.claude-sonnet-5-6` on
+  Bedrock).
+- **Context:** 1M tokens, up to 128K output.
+- **Thinking:** adaptive and always on. Default effort `medium`.
+- **Knowledge cutoff:** October 2026.
+- **Pricing:** $2 / 1M input, $10 / 1M output, the same as Sonnet 5.5. Cache
+  writes are $2.50 (5-minute) or $4 (1-hour), cache reads $0.10, and the Batch
+  API is 50% off.
+- **Retirement:** not sooner than December 21, 2027.
+
+## Benchmark notes
+
+Both entries come from Anthropic's launch table, at each model's highest effort
+setting.
+
+- **Terminal-Bench 4.1 (67.9)** is a separate entry from the Terminal-Bench 4.0
+  scores elsewhere in this catalog, which are not comparable. On this benchmark
+  Sonnet 5.6 is **slightly behind Sonnet 5.5 (68.8)** in Anthropic's own table,
+  so it is not an upgrade on every axis.
+- **Terminal-Bench-Science 0.1 (74.9)** is a large jump from Sonnet 5.5's 59.9.
+
+Anthropic also reports FrontierCode 2.0 Main (52.1%, xhigh effort, up from
+42.2%) and the Artificial Analysis Intelligence Index v5.1 (59). These
+benchmarks are not tracked here. No SWE-bench Verified or GPQA Diamond figure
+was published.
+
+## Official resources
+
+- [Claude Sonnet 5.6 overview](https://platform.claude.com/docs/en/models/sonnet-5-6/overview)
+- [What's new in Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6)
+- [Migration guide](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide)
+- [Announcement](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
