@@ -1,9 +1,10 @@
 "use client";
 
 import type { ReactNode } from "react";
+import type { Provider } from "@/lib/schemas";
 import { FilterChip } from "./FilterChip";
 
-const PROVIDER_OPTIONS = [
+export const PROVIDER_OPTIONS: { value: Provider; label: string; dot: string }[] = [
   { value: "openai", label: "OpenAI", dot: "bg-emerald-500" },
   { value: "anthropic", label: "Anthropic", dot: "bg-amber-500" },
   { value: "google", label: "Google", dot: "bg-sky-500" },

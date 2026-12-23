@@ -5,7 +5,8 @@
 //     because a reveal-on-scroll observer could never fire)
 //   · layouts that overflow sideways on a phone (the header once made every
 //     page 478px wide at 390px)
-// plus a missing stylesheet, page errors, and an empty catalog or rankings.
+// plus a missing stylesheet, page errors, an empty catalog or rankings, and a
+// leaderboard that doesn't sort.
 //
 //   pnpm build && pnpm check:render            # every page
 //   pnpm build && pnpm check:render --quick    # 3 model pages, for iterating
@@ -146,8 +147,30 @@ for (const vp of [DESKTOP, PHONE]) {
   if (best === 0) fail(bench.where, "no benchmark ranking shows a ★ Best");
   await bench.page.close();
 
+  // Leaderboard: starts at rank 1, and clicking a column re-sorts it.
+  const board = await visit("/leaderboard", vp);
+  const firstRank = board.page.locator("tbody tr:first-child td:first-child");
+  if ((await firstRank.count()) === 0) fail(board.where, "the leaderboard has no rows");
+  else {
+    if ((await firstRank.innerText()) !== "1") fail(board.where, "the leaderboard does not start at rank 1");
+    await board.page.getByRole("button", { name: "Blended price" }).click();
+    await board.page.waitForTimeout(300);
+    const prices = await board.page.$$eval("tbody td:nth-child(4)", (cells) =>
+      cells.map((c) => c.innerText).filter((t) => t.startsWith("$")).map((t) => Number(t.slice(1))),
+    );
+    if (prices.length === 0 || prices.some((p, i) => p < prices[i - 1]))
+      fail(board.where, "sorting the leaderboard by price does not put the cheapest first");
+  }
+  await board.page.close();
+
   for (const p of ["/compare", "/tools"]) await (await visit(p, vp)).page.close();
 }
+
+// The header rearranges itself between phone and desktop, so check the narrowest
+// screen each arrangement has to fit.
+const HEADER_WIDTHS = [320, 640, 768, 1024];
+for (const width of HEADER_WIDTHS)
+  await (await visit("/leaderboard", { width, height: 900 })).page.close();
 
 // Every model page, on a phone — the narrowest layout is where overflow shows.
 // `--quick` samples three model pages instead of all of them (for iterating).
@@ -160,7 +183,7 @@ for (const slug of slugs) await (await visit(`/models/${slug}`, PHONE)).page.clo
 await browser.close();
 stopServer();
 
-const pages = 2 * 4 + slugs.length;
+const pages = 2 * 5 + HEADER_WIDTHS.length + slugs.length;
 if (failures.length) {
   console.error(`check-rendering: ${failures.length} problem(s) across ${pages} page views:\n`);
   for (const f of failures) console.error(`  ✗ ${f}`);

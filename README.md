@@ -56,6 +56,21 @@ Open <http://localhost:3000>.
 4. `pnpm build` will fail loudly if the frontmatter is malformed — that's the
    guardrail.
 
+## Leaderboard scores
+
+`/leaderboard` ranks every current language model by the
+[Artificial Analysis Intelligence Index](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index).
+Prices, context and the rest come from model frontmatter; the scores live in
+[`content/intelligence-index.json`](content/intelligence-index.json).
+
+- **Adding a model:** add its score there under its slug, with the Artificial
+  Analysis page it came from. If you can't confirm a score, leave the model out
+  and the table shows a dash.
+- **Check the index version.** Scores from different versions aren't comparable,
+  and older pages keep old scores. Only use a number from a page that names the
+  same version as the file. When a new version ships, replace `version` and every
+  score together.
+
 ## Deploy
 
 Pushes to `main` deploy automatically via Vercel.
@@ -66,6 +81,7 @@ Pushes to `main` deploy automatically via Vercel.
 app/
   page.tsx                  homepage / catalog
   models/[slug]/page.tsx    per-model detail (SSG)
+  leaderboard/page.tsx      every current model, ranked and sortable
 components/
   SpecsTable.tsx            dense spec dl
   TweetEmbed.tsx            react-tweet wrapper
@@ -73,7 +89,9 @@ components/
 lib/
   schemas.ts                Zod schema (single source of truth)
   content.ts                content loader
+  leaderboard.ts            ranking, sorting and filtering
 content/models/*.mdx        the catalog
+content/intelligence-index.json  leaderboard scores
 ```
 
 ## License

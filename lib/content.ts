@@ -2,14 +2,17 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import {
+  IntelligenceIndexSchema,
   ModelFrontmatterSchema,
   ToolFrontmatterSchema,
+  type IntelligenceIndex,
   type ModelFrontmatter,
   type ToolFrontmatter,
 } from "./schemas";
 
 const MODELS_DIR = path.join(process.cwd(), "content", "models");
 const TOOLS_DIR = path.join(process.cwd(), "content", "tools");
+const INDEX_FILE = path.join(process.cwd(), "content", "intelligence-index.json");
 
 export type Model = {
   frontmatter: ModelFrontmatter;
@@ -74,6 +77,28 @@ function validateSupersession(models: Model[]): void {
       problems.push(`${m.slug}: supersededBy "${target}" is itself legacy (→ ${t.supersededBy}); point at the current model`);
   }
   if (problems.length) throw new Error(`Invalid supersededBy:\n  - ${problems.join("\n  - ")}`);
+}
+
+/** Leaderboard scores. Fails the build on bad data or a slug with no model page. */
+export async function getIntelligenceIndex(): Promise<IntelligenceIndex> {
+  const result = IntelligenceIndexSchema.safeParse(
+    JSON.parse(await fs.readFile(INDEX_FILE, "utf8")),
+  );
+  if (!result.success) {
+    throw new Error(
+      `Invalid intelligence-index.json:\n${result.error.issues
+        .map((i) => `  - ${i.path.join(".") || "(root)"}: ${i.message}`)
+        .join("\n")}`,
+    );
+  }
+  const slugs = new Set(await getAllModelSlugs());
+  const unknown = Object.keys(result.data.scores).filter((s) => !slugs.has(s));
+  if (unknown.length) {
+    throw new Error(
+      `intelligence-index.json scores models that are not in the catalog: ${unknown.join(", ")}`,
+    );
+  }
+  return result.data;
 }
 
 export async function getAllToolSlugs(): Promise<string[]> {

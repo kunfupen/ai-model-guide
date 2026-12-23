@@ -1,0 +1,110 @@
+{
+  "version": "5.1",
+  "checkedOn": "2026-12-23",
+  "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+  "scores": {
+    "anthropic-claude-opus-5-6": {
+      "score": 65,
+      "config": "max effort",
+      "source": "https://artificialanalysis.ai/models/claude-opus-5-6"
+    },
+    "anthropic-claude-fable-5-2": {
+      "score": 62,
+      "config": "max effort",
+      "source": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1"
+    },
+    "openai-gpt-6-3-astra": {
+      "score": 61,
+      "config": "max effort",
+      "source": "https://artificialanalysis.ai/models/gpt-6-3-astra"
+    },
+    "anthropic-claude-sonnet-5-6": {
+      "score": 59,
+      "config": "max effort",
+      "source": "https://artificialanalysis.ai/models/claude-sonnet-5-6"
+    },
+    "google-gemini-4-neon": {
+      "score": 59,
+      "config": "xhigh effort",
+      "source": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1"
+    },
+    "google-gemini-4-carbon": {
+      "score": 55,
+      "config": "high effort",
+      "source": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1"
+    },
+    "google-gemini-helium": {
+      "score": 55,
+      "config": "xhigh effort",
+      "source": "https://artificialanalysis.ai/articles/gemini-helium"
+    },
+    "openai-gpt-6-2-sol": {
+      "score": 54,
+      "config": "max effort",
+      "source": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1"
+    },
+    "openai-gpt-6-1-terra": {
+      "score": 47,
+      "config": "max effort",
+      "source": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-1-terra"
+    },
+    "moonshot-kimi-k3-1-pro": {
+      "score": 43,
+      "config": "max effort",
+      "source": "https://artificialanalysis.ai/models/kimi-k3-1-pro"
+    },
+    "alibaba-qwen-4-max": {
+      "score": 39,
+      "source": "https://artificialanalysis.ai/models/qwen4-max"
+    },
+    "deepseek-v4-1-flash": {
+      "score": 38,
+      "config": "max effort, Dec 14 version",
+      "source": "https://artificialanalysis.ai/models/comparisons/deepseek-v4-1-flash-vs-gpt-6-luna"
+    },
+    "zhipu-glm-5-4": {
+      "score": 37,
+      "config": "max effort",
+      "source": "https://artificialanalysis.ai/models/glm-5-4"
+    },
+    "meta-muse-ember-1-1": {
+      "score": 37,
+      "config": "max effort",
+      "source": "https://artificialanalysis.ai/models/muse-ember-1-1"
+    },
+    "anthropic-claude-haiku-5-5": {
+      "score": 34,
+      "config": "max effort",
+      "source": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-claude-haiku-5-5"
+    },
+    "xai-grok-4-7": {
+      "score": 34,
+      "config": "xhigh effort",
+      "source": "https://artificialanalysis.ai/models/grok-4-7"
+    },
+    "meta-muse-glimmer-1-5": {
+      "score": 31,
+      "config": "xhigh effort",
+      "source": "https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5"
+    },
+    "zhipu-glm-5-3-flash": {
+      "score": 26,
+      "source": "https://artificialanalysis.ai/models/comparisons/gpt-6-luna-vs-glm-5-3-flash"
+    },
+    "openai-gpt-6-luna": {
+      "score": 24,
+      "config": "max effort",
+      "source": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gpt-6-luna"
+    },
+    "alibaba-qwen-4-35b-a3b": {
+      "score": 24,
+      "config": "xhigh effort",
+      "source": "https://artificialanalysis.ai/models/qwen4-35b-a3b"
+    },
+    "mistral-large-4": {
+      "score": 24,
+      "config": "high effort",
+      "source": "https://artificialanalysis.ai/models/comparisons/mistral-large-4-vs-grok-4-7"
+    }
+  }
+}
