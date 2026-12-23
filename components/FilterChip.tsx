@@ -34,12 +34,29 @@ export function FilterChip({
   }, [router, searchParams, paramKey, value]);
 
   return (
+    <ChipButton label={label} dotClass={dotClass} active={isActive} onClick={toggle} />
+  );
+}
+
+/** Just the chip, for callers that keep their own state. */
+export function ChipButton({
+  label,
+  dotClass,
+  active,
+  onClick,
+}: {
+  label: string;
+  dotClass?: string;
+  active: boolean;
+  onClick?: () => void;
+}) {
+  return (
     <button
       type="button"
-      onClick={toggle}
-      aria-pressed={isActive}
-      className={`filter-chip inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium transition-all ${
-        isActive
+      onClick={onClick}
+      aria-pressed={active}
+      className={`filter-chip inline-flex shrink-0 items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium transition-all ${
+        active
           ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900"
           : "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-600"
       }`}

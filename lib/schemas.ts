@@ -89,6 +89,30 @@ export const ModelFrontmatterSchema = z.object({
 });
 export type ModelFrontmatter = z.infer<typeof ModelFrontmatterSchema>;
 
+/**
+ * Artificial Analysis Intelligence Index scores, which rank the leaderboard.
+ *
+ * They live in one file rather than in each model's frontmatter because scores
+ * are only comparable within a single index version. When a new version ships,
+ * `version` and every score change together; never mix versions.
+ */
+export const IntelligenceIndexSchema = z.object({
+  version: z.string().regex(/^\d+(\.\d+)*$/, 'version must look like "5.1"'),
+  checkedOn: dateString,
+  url: z.string().url(),
+  /** Keyed by model slug. Leave a model out if its score can't be confirmed. */
+  scores: z.record(
+    z.string(),
+    z.object({
+      score: z.number().min(0).max(100),
+      /** Which setup earned the score, e.g. "max effort". */
+      config: z.string().min(1).optional(),
+      source: z.string().url(),
+    }),
+  ),
+});
+export type IntelligenceIndex = z.infer<typeof IntelligenceIndexSchema>;
+
 export const ToolCategory = z.enum([
   "ide",
   "runner",

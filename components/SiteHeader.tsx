@@ -6,6 +6,7 @@ import { ThemeToggle } from "./ThemeToggle";
 
 const NAV = [
   { href: "/", label: "Models", match: (p: string) => p === "/" || p.startsWith("/models") },
+  { href: "/leaderboard", label: "Leaderboard", match: (p: string) => p.startsWith("/leaderboard") },
   { href: "/compare", label: "Compare", match: (p: string) => p.startsWith("/compare") },
   { href: "/benchmarks", label: "Benchmarks", match: (p: string) => p.startsWith("/benchmarks") },
   { href: "/tools", label: "Tools", match: (p: string) => p.startsWith("/tools") },
@@ -24,7 +25,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-zinc-200/70 bg-white/70 backdrop-blur-xl dark:border-zinc-800/70 dark:bg-zinc-950/70">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3.5 sm:px-6">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-4 pb-1.5 pt-2.5 sm:px-6 md:flex-nowrap md:py-3.5">
         <Link
           href="/"
           className="group flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100"
@@ -35,15 +36,17 @@ export function SiteHeader() {
           >
             AI
           </span>
-          <span className="hidden sm:inline">Model Guide</span>
+          <span>Model Guide</span>
         </Link>
 
-        <nav className="flex min-w-0 items-center gap-0 text-sm sm:gap-1">
+        {/* Below `md` the tabs don't fit beside the logo, so they wrap to their own
+            row; `contents` lets them and the buttons share the outer flex box. */}
+        <nav className="contents text-sm md:flex md:min-w-0 md:items-center md:gap-1">
           <button
             type="button"
             onClick={openCommandPalette}
             aria-label="Open command palette"
-            className="search-trigger mr-1 hidden items-center gap-2 rounded-full border border-zinc-200 bg-white py-1.5 pl-3 pr-2 text-xs text-zinc-500 transition-all hover:border-zinc-300 hover:text-zinc-900 sm:flex dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
+            className="search-trigger mr-1 hidden items-center gap-2 rounded-full border border-zinc-200 bg-white py-1.5 pl-3 pr-2 text-xs text-zinc-500 transition-all hover:border-zinc-300 hover:text-zinc-900 lg:flex dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
           >
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <circle cx="11" cy="11" r="7" />
@@ -54,42 +57,44 @@ export function SiteHeader() {
               ⌘K
             </kbd>
           </button>
-          {/* Mobile: icon-only search trigger */}
+          {/* Narrower screens: icon-only search trigger */}
           <button
             type="button"
             onClick={openCommandPalette}
             aria-label="Open command palette"
-            className="search-trigger grid h-8 w-8 place-items-center rounded-full text-zinc-500 transition-all hover:bg-zinc-100 hover:text-zinc-900 sm:hidden dark:text-zinc-400 dark:hover:bg-zinc-800/80 dark:hover:text-zinc-100"
+            className="search-trigger ml-auto grid h-8 w-8 md:ml-0 place-items-center rounded-full text-zinc-500 transition-all hover:bg-zinc-100 hover:text-zinc-900 lg:hidden dark:text-zinc-400 dark:hover:bg-zinc-800/80 dark:hover:text-zinc-100"
           >
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <circle cx="11" cy="11" r="7" />
               <path d="M21 21l-4.3-4.3" />
             </svg>
           </button>
-          {NAV.map((item) => {
-            const active = item.match(pathname);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={`relative shrink-0 rounded-full px-1 py-1.5 text-xs font-medium transition-colors min-[360px]:px-2 min-[360px]:text-[13px] sm:px-3 sm:text-sm ${
-                  active
-                    ? "text-zinc-900 dark:text-zinc-100"
-                    : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-                }`}
-              >
-                {active && (
-                  <span
-                    aria-hidden
-                    className="nav-pill absolute inset-0 -z-10 rounded-full bg-zinc-100 dark:bg-zinc-800/80"
-                  />
-                )}
-                {item.label}
-              </Link>
-            );
-          })}
-          <span aria-hidden className="mx-0.5 hidden h-4 w-px bg-zinc-200 sm:block sm:mx-1 dark:bg-zinc-800" />
+          <div className="order-last -mx-2 flex w-[calc(100%+1rem)] justify-between sm:justify-start sm:gap-1 md:contents">
+            {NAV.map((item) => {
+              const active = item.match(pathname);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`relative shrink-0 rounded-full px-1 py-1.5 text-xs font-medium transition-colors min-[380px]:px-2 min-[380px]:text-[13px] sm:px-3 sm:text-sm ${
+                    active
+                      ? "text-zinc-900 dark:text-zinc-100"
+                      : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                  }`}
+                >
+                  {active && (
+                    <span
+                      aria-hidden
+                      className="nav-pill absolute inset-0 -z-10 rounded-full bg-zinc-100 dark:bg-zinc-800/80"
+                    />
+                  )}
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
+          <span aria-hidden className="mx-1 hidden h-4 w-px bg-zinc-200 md:block dark:bg-zinc-800" />
           <a
             href="https://github.com/kunfupen/ai-model-guide"
             target="_blank"
