@@ -1,0 +1,55 @@
+---
+slug: google-gemini-3-5-flash-lite
+name: Gemini 3.5 Flash-Lite
+provider: google
+releaseDate: 2026-07-21
+contextWindow: 1048576
+modalities: [text, vision, audio, video]
+pricing:
+  inputPer1M: 0.3
+  outputPer1M: 2.5
+availability: [api, vertex]
+strengths: [speed, cost-efficiency, multimodal, agentic-tasks]
+officialDocs: https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite
+tweetIds: []
+benchmarks: []
+---
+
+## When to reach for Gemini 3.5 Flash-Lite
+
+Gemini 3.5 Flash-Lite (July 21, 2026) is Google's low-cost Gemini model, built for
+high-volume work where speed and API cost matter most. It replaces
+[Gemini 3.1 Flash-Lite](/models/google-gemini-3-1-flash-lite) in the same line.
+
+- Subagent steps, classification and simple data extraction at high volume.
+- Cheap multimodal pipelines: it reads text, images, audio, video and PDFs.
+- Google shops that want a small model on Vertex AI.
+
+**It costs more than the model it replaces:** $0.30 / $2.50 per 1M against 3.1
+Flash-Lite's $0.25 / $1.50. If price is what you need most,
+[Muse Ember 1.1](/models/meta-muse-ember-1-1),
+[Claude Haiku 5.5](/models/anthropic-claude-haiku-5-5) and
+[GPT-6 Luna](/models/openai-gpt-6-luna) are all cheaper. For harder work in the
+Gemini line, step up to [Gemini Helium](/models/google-gemini-helium).
+
+## Specs & cost
+
+- **Model ID:** `gemini-3.5-flash-lite`, generally available.
+- **Context:** 1,048,576 tokens in, up to 65,536 out.
+- **Inputs:** text, image, video, audio and PDF, with text output.
+- **Pricing:** $0.30 / 1M input, $0.03 / 1M cached input, $2.50 / 1M output.
+  Batch requests are half price.
+
+> Google's docs were read through search results. The limits and input types come
+> from its model page. The price is on one of Google's pages and in several
+> independent listings that agree.
+
+## Benchmark notes
+
+**No benchmarks are recorded.** No figure on a tracked benchmark was found, and
+Artificial Analysis lists no Intelligence Index score for it.
+
+## Official resources
+
+- [Gemini 3.5 Flash-Lite model page](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite)
+- [What's new in Gemini 3.6 Flash and 3.5 Flash-Lite](https://ai.google.dev/gemini-api/docs/whats-new-gemini-3.6)

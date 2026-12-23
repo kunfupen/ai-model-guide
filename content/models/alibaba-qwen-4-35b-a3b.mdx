@@ -5,7 +5,10 @@ provider: alibaba
 releaseDate: 2026-12-04
 contextWindow: 1000000
 modalities: [text]
-availability: [open-weights]
+pricing:
+  inputPer1M: 0.06
+  outputPer1M: 0.36
+availability: [api, open-weights]
 strengths: [open-weights, cost-efficiency, long-context]
 officialDocs: https://huggingface.co/Qwen
 tweetIds: []
@@ -40,11 +43,14 @@ announced an open-weight Qwen4-27B, so this model is not marked as replacing it.
 - **Release date:** Qwen's announcement is dated December 4 (China time); some
   outlets give December 3, US time.
 
-> No per-token pricing: you host it. Hosted-inference rates vary by provider.
->
-> **These specs come from third parties.** Alibaba's model card and blog could
-> not be reached from the environment that wrote this page. The values above are
-> where several independent reports agree (Pandaily, Emergent, Sulat,
+- **Pricing:** $0.06 / 1M input, $0.36 / 1M output on Alibaba's own API
+  (International region). Other hosts set their own rates, or you can run it
+  yourself.
+
+> **Most of these specs come from third parties.** The price is from Alibaba's
+> Model Studio price list, read through search results. Its model card and blog
+> could not be reached from the environment that wrote this page. The other values
+> are where several independent reports agree (Pandaily, Emergent, Sulat,
 > TechResearchOnline). Coverage describes the model as natively multimodal, but
 > its input types could not be confirmed, so only text is listed.
 

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { formatListPrice } from "@/lib/formatListPrice";
 import type { ModelFrontmatter } from "@/lib/schemas";
 
 const AVAILABILITY_LABELS: Record<string, string> = {
@@ -44,12 +45,12 @@ export function SpecsTable({ frontmatter }: { frontmatter: ModelFrontmatter }) {
   if (frontmatter.pricing) {
     rows.push({
       label: "Input price",
-      value: `$${frontmatter.pricing.inputPer1M.toFixed(2)} / 1M tokens`,
+      value: `${formatListPrice(frontmatter.pricing.inputPer1M)} / 1M tokens`,
       mono: true,
     });
     rows.push({
       label: "Output price",
-      value: `$${frontmatter.pricing.outputPer1M.toFixed(2)} / 1M tokens`,
+      value: `${formatListPrice(frontmatter.pricing.outputPer1M)} / 1M tokens`,
       mono: true,
     });
   }

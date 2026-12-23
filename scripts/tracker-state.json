@@ -1,7 +1,7 @@
 {
   "_comment": "Baseline of every model ID the tracker has ever observed. A new frontier release is an ID that appears in neither this list nor the catalog. Delete this file and re-run with --seed-baseline to rebuild.",
-  "lastCheck": "2026-12-21T23:10:15.322Z",
-  "runs": 610,
+  "lastCheck": "2026-12-23T23:10:25.975Z",
+  "runs": 611,
   "seenIds": [
     "claude-fable-5",
     "claude-fable-5-1",
@@ -200,6 +200,7 @@
     "gpt-6.2-astra",
     "gpt-6.2-astra-healthcare",
     "gpt-6.2-astra-law",
+    "gpt-6.2-cyber",
     "gpt-6.2-sol",
     "gpt-6.2-sol-healthcare",
     "gpt-6.3-astra",

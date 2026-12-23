@@ -53,6 +53,11 @@
       "config": "max effort",
       "source": "https://artificialanalysis.ai/models/kimi-k3-1-pro"
     },
+    "meta-muse-wonder": {
+      "score": 40,
+      "config": "max effort",
+      "source": "https://artificialanalysis.ai/models/muse-wonder"
+    },
     "alibaba-qwen-4-max": {
       "score": 39,
       "source": "https://artificialanalysis.ai/models/qwen4-max"
@@ -72,6 +77,11 @@
       "config": "max effort",
       "source": "https://artificialanalysis.ai/models/muse-ember-1-1"
     },
+    "mistral-5-flash": {
+      "score": 37,
+      "config": "max effort",
+      "source": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
+    },
     "anthropic-claude-haiku-5-5": {
       "score": 34,
       "config": "max effort",
@@ -81,6 +91,11 @@
       "score": 34,
       "config": "xhigh effort",
       "source": "https://artificialanalysis.ai/models/grok-4-7"
+    },
+    "mistral-5-nano": {
+      "score": 33,
+      "config": "max effort",
+      "source": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
     },
     "meta-muse-glimmer-1-5": {
       "score": 31,
@@ -105,6 +120,10 @@
       "score": 24,
       "config": "high effort",
       "source": "https://artificialanalysis.ai/models/comparisons/mistral-large-4-vs-grok-4-7"
+    },
+    "nvidia-nemotron-3-5-super-vl": {
+      "score": 13,
+      "source": "https://artificialanalysis.ai/models/comparisons/qwen4-35b-a3b-vs-nemotron-3-5-super-vl"
     }
   }
 }

@@ -193,6 +193,7 @@ export function formatContext(tokens: number): string {
   return `${Math.round(tokens / 1_000)}K`;
 }
 
+/** A blended price, to the cent. List prices use formatListPrice instead. */
 export function formatPrice(usd: number): string {
   return `$${usd.toFixed(2)}`;
 }

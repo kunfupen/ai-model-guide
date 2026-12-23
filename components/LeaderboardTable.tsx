@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { formatListPrice } from "@/lib/formatListPrice";
 import {
   formatContext,
   formatPrice,
@@ -216,7 +217,11 @@ export function LeaderboardTable({
               {(["price", "input", "output"] as const).map((key) => (
                 <td key={key} className={number(key)}>
                   {row.price ? (
-                    formatPrice(row.price[key === "price" ? "blended" : key])
+                    key === "price" ? (
+                      formatPrice(row.price.blended)
+                    ) : (
+                      formatListPrice(row.price[key])
+                    )
                   ) : (
                     <Blank why="No confirmed price" />
                   )}
