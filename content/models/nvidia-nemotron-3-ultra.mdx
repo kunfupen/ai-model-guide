@@ -1,0 +1,63 @@
+---
+slug: nvidia-nemotron-3-ultra
+name: Nemotron 3 Ultra
+provider: nvidia
+releaseDate: 2026-06-04
+contextWindow: 1000000
+modalities: [text]
+availability: [open-weights]
+strengths: [open-weights, reasoning, agentic-tasks, long-context]
+officialDocs: https://research.nvidia.com/labs/nemotron/Nemotron-3-Ultra/
+tweetIds: []
+benchmarks:
+  - name: GPQA Diamond
+    score: 87.0
+    max: 100
+    source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16
+    reportedBy: vendor
+  - name: Terminal-Bench 2.1
+    score: 56.4
+    max: 100
+    source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16
+    reportedBy: vendor
+---
+
+## When to reach for Nemotron 3 Ultra
+
+Nemotron 3 Ultra (June 4, 2026) is NVIDIA's largest open-weight model and the last
+of its Nemotron 3 family.
+
+- Long, text-only reasoning and agent work on your own multi-GPU servers.
+- Building on open weights at scale: NVIDIA also publishes the base model, and
+  the licence allows commercial use.
+
+For most new projects, start with
+[Nemotron 3.5 Super VL](/models/nvidia-nemotron-3-5-super-vl). It is newer, about
+a fifth of the size, takes images and video, and scores higher on NVIDIA's own
+tests below.
+
+## Specs & cost
+
+- **Weights:** `nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16` on Hugging Face,
+  plus a compressed NVFP4 version.
+- **Architecture:** mixture-of-experts, 550B total parameters with 55B active, on
+  a hybrid Mamba-2 and Transformer design.
+- **Context:** up to 1M tokens. NVIDIA's serving examples default to 256K, and
+  some hosts cap it there.
+- **Licence:** OpenMDW 1.1 (open weights).
+
+> No per-token pricing: you host it. Hosted rates vary by provider.
+
+## Benchmark notes
+
+**GPQA Diamond (87.0, without tools)** and **Terminal-Bench 2.1 (56.4)** are the
+full-precision results from NVIDIA's model card, so both are self-reported.
+
+**SWE-bench Verified is left out.** NVIDIA's own pages disagree: 70.7 in one place
+and 71.9 in another. NVIDIA's docs were read through search results. No current
+Artificial Analysis Intelligence Index score could be confirmed.
+
+## Official resources
+
+- [Nemotron 3 Ultra](https://research.nvidia.com/labs/nemotron/Nemotron-3-Ultra/)
+- [Model card](https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b/modelcard)

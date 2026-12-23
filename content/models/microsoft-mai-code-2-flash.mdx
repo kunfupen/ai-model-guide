@@ -1,0 +1,68 @@
+---
+slug: microsoft-mai-code-2-flash
+name: MAI Code 2 Flash
+provider: microsoft
+releaseDate: 2026-11-17
+contextWindow: 1050000
+modalities: [text, vision]
+pricing:
+  inputPer1M: 0.1
+  outputPer1M: 0.5
+availability: [azure]
+strengths: [coding, agentic-tasks, cost-efficiency]
+officialDocs: https://ai.azure.com/catalog/models/mai-code-2-flash
+tweetIds: []
+benchmarks:
+  - name: Terminal-Bench 2.1
+    score: 78.3
+    max: 100
+    source: https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf
+    reportedBy: vendor
+---
+
+## When to reach for MAI Code 2 Flash
+
+MAI Code 2 Flash (November 17, 2026) is Microsoft's low-cost coding model for
+GitHub Copilot. It replaces
+[MAI-Code-1.1-Flash](/models/microsoft-mai-code-1-1-flash), which Copilot retired
+on December 18, 2026.
+
+- Everyday agentic coding in Copilot at the bottom of the price range:
+  **$0.05 / $0.25 per 1M until May 17, 2027**, then $0.10 / $0.50.
+- Work across a large codebase: the context window is about four times larger
+  than its predecessor's.
+- Screenshots and mockups as part of a coding task.
+
+**Most people can only use it inside GitHub Copilot.** API access is a
+limited-access preview in Microsoft Foundry. The stronger **MAI Code 2** launched
+the same day, but it has no API at all, so it isn't listed in this catalog.
+
+## Specs & cost
+
+- **Model ID:** `mai-code-2-flash` in Microsoft Foundry.
+- **Context:** 1,050,000 tokens: up to 922,000 in and 128,000 out.
+- **Inputs:** text and image, with text output.
+- **Pricing:** listed at the standard **$0.10 / 1M input, $0.01 / 1M cached input
+  and $0.50 / 1M output**. A promotion halves all three until May 17, 2027.
+- **Architecture:** mixture-of-experts with 12B active parameters, about 398B in
+  total. The weights are not public.
+
+> **Partly third-party.** The specs come from Microsoft's model card and Azure
+> catalog, and the promotional price from GitHub's docs, all read through search
+> results. The price after the promotion is where several independent reports
+> agree (BenchLM, Neomanex, Remyndai).
+
+## Benchmark notes
+
+**Terminal-Bench 2.1 (78.3)** is Microsoft's own figure, up from
+MAI-Code-1.1-Flash's 62.9. No independent run has been found.
+
+Microsoft also reports DeepSWE 1.1 and SWE Atlas, which are not tracked here, and
+no SWE-bench Verified score. No Artificial Analysis Intelligence Index score has
+been published.
+
+## Official resources
+
+- [MAI Code 2 Flash in the Azure catalog](https://ai.azure.com/catalog/models/mai-code-2-flash)
+- [Model card (PDF)](https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf)
+- [GitHub Copilot models and pricing](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing)

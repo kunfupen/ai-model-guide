@@ -1,0 +1,60 @@
+---
+slug: mistral-5-nano
+name: Mistral 5 Nano
+provider: mistral
+releaseDate: 2026-12-17
+contextWindow: 1000000
+modalities: [text, vision]
+pricing:
+  inputPer1M: 0.105
+  outputPer1M: 0.3
+availability: [api, open-weights]
+strengths: [open-weights, cost-efficiency, speed, agentic-tasks]
+officialDocs: https://mistral.ai/news/mistral-5/
+tweetIds: []
+benchmarks: []
+---
+
+## When to reach for Mistral 5 Nano
+
+Mistral 5 Nano (December 17, 2026) is the small model of the Mistral 5
+generation, released as an open-weight **public preview** alongside
+[Mistral 5 Flash](/models/mistral-5-flash). Mistral built it for high-volume
+reasoning and agent work where speed and cost matter most.
+
+- Self-hosting on **one GPU**: it fits on a single NVIDIA H100 or H200.
+- Cheap, frequent steps in an agent pipeline: **$0.105 / $0.30 per 1M**. On the
+  [leaderboard](/leaderboard) it lands close to
+  [Claude Haiku 5.5](/models/anthropic-claude-haiku-5-5).
+- Long inputs on a budget, with a 1M-token context.
+
+It is still a preview, with no date for general availability. Step up to Mistral
+5 Flash for harder coding and agent tasks.
+
+## Specs & cost
+
+- **Model ID:** `mistral-5-nano`.
+- **Architecture:** mixture-of-experts, about 95B total parameters with about 7B
+  active, pre-trained with NVIDIA.
+- **Context:** 1M tokens, with up to 256K output.
+- **Inputs:** text and image.
+- **Pricing:** $0.105 / 1M input, $0.0125 / 1M cached input, $0.30 / 1M output.
+- **Licence:** the Mistral 5 Ecosystem Open-Weight License, a modified MIT
+  licence. Companies that host the model for others, or whose group revenue
+  passes $1 billion over 12 months, need a separate commercial licence.
+
+> **Partly third-party.** The price and release date come from Mistral's own
+> announcement. The model ID, context window, output limit, parameter counts and
+> licence terms are where independent reports agree (GPU Journal, MLQ, Tech
+> Insider), because Mistral's pages could only be read through search results.
+
+## Benchmark notes
+
+**No benchmarks are recorded.** Its Artificial Analysis Intelligence Index score
+is on the [leaderboard](/leaderboard). No figure on a tracked benchmark could be
+traced to Mistral's own launch material.
+
+## Official resources
+
+- [Mistral 5: Nano and Flash](https://mistral.ai/news/mistral-5/)
+- [Release notes](https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview)

@@ -1,0 +1,55 @@
+---
+slug: alibaba-qwen-3-8-flash-next
+name: Qwen3.8-Flash-Next
+provider: alibaba
+releaseDate: 2026-08-26
+contextWindow: 262144
+modalities: [text, vision]
+availability: [open-weights]
+strengths: [open-weights, cost-efficiency, multimodal]
+officialDocs: https://huggingface.co/Qwen/Qwen3.8-Flash-Next
+tweetIds: []
+benchmarks: []
+---
+
+## When to reach for Qwen3.8-Flash-Next
+
+Qwen3.8-Flash-Next (August 26, 2026) is an open-weight model that Alibaba released
+as an early look at the design behind its Qwen 4 generation. Only 6B of its 125B
+parameters are active at a time, which keeps it cheap to run for its size.
+
+- Self-hosted work that needs image input and more capacity than
+  [Qwen3.8-27B](/models/alibaba-qwen-3-8-27b).
+- Trying out the Qwen 4 design on your own servers.
+
+For a smaller open model from the finished generation, use
+[Qwen4-35B-A3B](/models/alibaba-qwen-4-35b-a3b). Alibaba has not said that it
+replaces this one, so both stay current here. Alibaba's hosted version is sold
+separately as Qwen3.8-Flash.
+
+## Specs
+
+- **Model ID:** `Qwen/Qwen3.8-Flash-Next` on Hugging Face (also on ModelScope).
+- **Architecture:** mixture-of-experts, 125B total parameters with 6B active, plus
+  a separate embedding table.
+- **Context:** 262,144 tokens, which can be extended to 1,000,000.
+- **Inputs:** text and image.
+- **Licence:** reported as the Qwen Community License 1.0, which has more
+  restrictions than Qwen3.8-27B's Apache 2.0. Check the terms before commercial
+  use.
+
+> No per-token pricing: you host it.
+>
+> The size and context come from Alibaba's model card, read through search
+> results. The release date is where independent reports agree (DataCamp,
+> DataNorth, Eesel). The licence is from a single report.
+
+## Benchmark notes
+
+**No benchmarks are recorded.** Published results are Alibaba's own and could not
+be traced to a tracked benchmark. No current Artificial Analysis Intelligence
+Index score could be confirmed.
+
+## Official resources
+
+- [Qwen3.8-Flash-Next on Hugging Face](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)

@@ -17,17 +17,21 @@ benchmarks: []
 
 ## When to reach for Gemini 4 Carbon
 
-Gemini 4 Carbon is Google DeepMind's strongest model and the second of the
-Gemini 4 generation, above [Gemini 4 Argon](/models/google-gemini-4-argon).
-Google announced it on October 28 for selected cyber defenders; it became
+Gemini 4 Carbon is the second model of Google's Gemini 4 generation. It replaces
+[Gemini 4 Argon](/models/google-gemini-4-argon), which Google retired from the
+Gemini API on December 15, 2026.
+
+Google announced Carbon on October 28 for selected cyber defenders. It became
 **generally available on November 10, 2026** to every paying developer on the
 Gemini API, which is the date used here.
 
-- The hardest long-horizon reasoning and agentic work in the Gemini line.
+- Long-horizon reasoning and agentic work. [Gemini 4 Neon](/models/google-gemini-4-neon)
+  is cheaper and ranks higher on the [leaderboard](/leaderboard), so compare the
+  two first.
 - Agent systems built on Google's Antigravity platform, where Carbon launched
   with a preview "swarm" feature for coordinating many agents.
 - Consumers: it is rolling out to Google AI Ultra subscribers in the Gemini app,
-  Antigravity and AI Mode in Search. Argon stays available from AI Pro up.
+  Antigravity and AI Mode in Search.
 
 ## Specs & cost
 
@@ -35,10 +39,10 @@ Gemini API, which is the date used here.
 - **Context:** 1,048,576 tokens, with output up to the full window.
 - **Inputs:** text, image and video, with text output. Two of three listings
   also report audio and file input.
-- **Pricing:** listed at the standard **$4 / $20 per 1M**. The introductory rate
-  is **$2 / $10**, the same as Argon's. Carbon is **not on the free tier**, and it
-  uses more reasoning tokens per task — billed as output — so matching Argon's
-  per-token price does not mean matching its per-task cost.
+- **Pricing:** **$4 / 1M input and $20 / 1M output**. The $2 / $10 introductory rate
+  ended on November 30, 2026. Carbon is **not on the free tier**, and it uses more
+  reasoning tokens per task than Argon did. Those are billed as output, so expect a
+  higher cost per task.
 
 > **The context window and input types come from third parties.** Google's launch
 > post doesn't state them, and its model card could not be read from here. The
