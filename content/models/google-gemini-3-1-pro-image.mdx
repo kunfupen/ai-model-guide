@@ -1,41 +1,46 @@
 ---
 slug: google-gemini-3-1-pro-image
-name: Gemini 3.1 Pro Image
+name: Gemini 3 Pro Image
 provider: google
-releaseDate: 2026-05-19
+releaseDate: 2026-05-28
 contextWindow: 131072
 modalities: [text, vision]
 availability: [api, gemini-app, vertex]
 strengths: [image-generation, image-editing, visual-quality]
-officialDocs: https://ai.google.dev/gemini-api/docs/models
+officialDocs: https://ai.google.dev/gemini-api/docs/models/gemini-3-pro-image
 tweetIds: []
 benchmarks: []
 ---
 
-## When to reach for Gemini 3.1 Pro Image
+## When to reach for Gemini 3 Pro Image
 
-Gemini 3.1 Pro Image is the higher-fidelity tier of Google's native image
-generation models, released alongside Gemini 3.1 Flash Image and now generally
-available. Reach for it when visual quality matters more than speed or cost.
+> **Google has newer image models that this catalog doesn't cover.** Compare
+> [Nano Banana 3](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/)
+> (December 8, 2026), which Google calls its best and most precise image model, and
+> [Nano Banana 2.1](https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-2.1)
+> (October 6, 2026) first.
 
-- Highest-quality image generation and editing in the Gemini family.
+Gemini 3 Pro Image, also called Nano Banana Pro, is Google's higher-fidelity image
+model. It became generally available on May 28, 2026, on the same day as
+[Gemini 3.1 Flash Image](/models/google-gemini-3-1-flash-image). Reach for it when
+visual quality matters more than speed or cost.
+
 - Detailed, contextually grounded visuals (posters, marketing assets, infographics).
+- Careful edits to existing images.
 
-When throughput and cost matter more than maximum fidelity, **Gemini 3.1 Flash
-Image** is the better pick.
+When throughput and cost matter more, Gemini 3.1 Flash Image is the better pick of
+the two.
 
 ## Specs & cost
 
-> Pricing and exact per-tier specs for Pro Image were still settling at the time
-> of writing and are intentionally omitted rather than guessed — image models are
-> priced per-image by output resolution. The context window shown follows the
-> Gemini 3.1 image family figure; verify on the official model docs before
-> relying on it. **Flagged for human review.**
-
+- **Model ID:** `gemini-3-pro-image`.
+- **Context:** 131,072 tokens.
 - **Modalities:** text + image in, image out.
+- **Pricing:** omitted, because image output is priced by resolution.
+- **Retirement:** Google Cloud lists May 28, 2027 as the earliest date.
 - **Availability:** Gemini API / AI Studio, the Gemini app, and Vertex AI.
 
 ## Official resources
 
-- [Gemini API model docs](https://ai.google.dev/gemini-api/docs/models)
+- [Gemini 3 Pro Image model page](https://ai.google.dev/gemini-api/docs/models/gemini-3-pro-image)
 - [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing)
