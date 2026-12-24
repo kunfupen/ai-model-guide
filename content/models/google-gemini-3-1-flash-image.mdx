@@ -2,33 +2,39 @@
 slug: google-gemini-3-1-flash-image
 name: Gemini 3.1 Flash Image
 provider: google
-releaseDate: 2026-05-19
+releaseDate: 2026-05-28
 contextWindow: 131072
 modalities: [text, vision]
 availability: [api, gemini-app, vertex]
 strengths: [image-generation, image-editing, speed]
-officialDocs: https://ai.google.dev/gemini-api/docs/models
+officialDocs: https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-image
 tweetIds: []
 benchmarks: []
 ---
 
 ## When to reach for Gemini 3.1 Flash Image
 
-Gemini 3.1 Flash Image is Google's state-of-the-art image generation and editing
-model, now generally available. It targets the Flash sweet spot — Pro-level
-visual quality at Flash speed and cost — for quick, interactive image work and
-high-throughput pipelines.
+> **Google has newer image models that this catalog doesn't cover.** Compare
+> [Nano Banana 3](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/)
+> (December 8, 2026), which Google calls its best and most precise image model, and
+> [Nano Banana 2.1](https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-2.1)
+> (October 6, 2026) first.
+
+Gemini 3.1 Flash Image, also called Nano Banana 2, is a fast image generation and
+editing model from Google, generally available since May 28, 2026. It suits quick,
+interactive image work and high-throughput pipelines.
 
 - Fast, cost-efficient image generation and editing.
 - Contextual edits that need real-world grounding from Gemini.
 - Video-to-image generation (thumbnails, posters, infographics).
 
-For the highest-fidelity output, step up to **Gemini 3.1 Pro Image**; for unified
-text/image/audio/video generation, see **Gemini Omni**.
+For higher fidelity, see [Gemini 3 Pro Image](/models/google-gemini-3-1-pro-image).
+For video, see [Gemini Omni](/models/google-gemini-omni).
 
 ## Specs & cost
 
-- **Context:** 131,072 tokens, up to 65,536 output tokens.
+- **Model ID:** `gemini-3.1-flash-image`.
+- **Context:** 131,072 input tokens, with up to 32,768 output.
 - **Pricing is per-image, not per-token**, so it's omitted from the spec fields
   above. As published: ~$0.0006 per input image; output scales by resolution —
   ~$0.045 (512px), ~$0.067 (1K), ~$0.101 (2K), ~$0.15 (4K). Confirm on the
@@ -37,5 +43,5 @@ text/image/audio/video generation, see **Gemini Omni**.
 
 ## Official resources
 
-- [Gemini API model docs](https://ai.google.dev/gemini-api/docs/models)
+- [Gemini 3.1 Flash Image model page](https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-image)
 - [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing)
