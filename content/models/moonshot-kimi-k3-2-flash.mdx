@@ -1,0 +1,68 @@
+---
+slug: moonshot-kimi-k3-2-flash
+name: Kimi K3.2 Flash
+provider: moonshot
+releaseDate: 2026-12-22
+contextWindow: 1048576
+modalities: [text, vision, video]
+pricing:
+  inputPer1M: 0.3
+  outputPer1M: 1.2
+availability: [api]
+strengths: [cost-efficiency, coding, agentic-tasks, long-context]
+officialDocs: https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart
+tweetIds: []
+benchmarks:
+  - name: Terminal-Bench 4.1
+    score: 60.6
+    max: 100
+    source: https://officechai.com/ai/kimi-k3-2-flash-benchmarks/
+    reportedBy: vendor
+---
+
+## When to reach for Kimi K3.2 Flash
+
+Kimi K3.2 Flash (December 22, 2026) is Moonshot AI's first low-cost "Flash" model.
+It launched in Kimi's own apps and became available through an API on December 25.
+
+- High-volume coding, office and agent work at **$0.30 / $1.20 per 1M**, less than a
+  sixth of [Kimi K3.1 Pro](/models/moonshot-kimi-k3-1-pro)'s price.
+- Long inputs that you reuse: the context window is 1M tokens, and cached input
+  costs almost nothing.
+- Screenshots and video as part of a task.
+
+**It uses a lot of tokens.** Independent testing found it wrote about
+[3.4 times as many output tokens per task](https://the-decoder.com/moonshots-kimi-k3-2-flash-matches-pro-in-benchmarks-but-burns-through-far-more-tokens/)
+as K3.1 Pro, so the real saving is smaller than the price suggests. Moonshot says it
+tends to overthink at max effort and suggests low or high for everyday use.
+
+Moonshot has not said it replaces K3.1 Pro, so both stay current here.
+
+## Specs & cost
+
+- **Model ID:** `kimi-k3.2-flash`.
+- **Context:** 1,048,576 tokens.
+- **Inputs:** text, image and video, with text output.
+- **Pricing:** $0.30 / 1M input, $0.006 / 1M cached input, $1.20 / 1M output. Saving
+  input to the cache costs $0.30 / 1M for 5 minutes or $0.60 / 1M for an hour.
+- **Reasoning:** always on, with effort from low to max. The API defaults to max.
+- **Weights:** promised "in the coming weeks" but not published yet, so it is listed
+  as API-only.
+
+> These specs come from Moonshot's docs and launch post, read through search
+> results, and match OpenRouter's live listing, where Moonshot serves the model
+> itself. Moonshot's own API page still said "not available yet" when last read, so
+> check it before you sign up there.
+
+## Benchmark notes
+
+**Terminal-Bench 4.1 (60.6)** is Moonshot's own figure from its launch table, as
+relayed by OfficeChai. It was run at max effort inside Claude Code.
+
+Moonshot's other results are on benchmarks this catalog doesn't track. It has no
+[leaderboard](/leaderboard) score yet.
+
+## Official resources
+
+- [Kimi K3.2 Flash quickstart](https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart)
+- [Launch post](https://www.kimi.ai/blog/kimi-k3-2-flash)
