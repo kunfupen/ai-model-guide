@@ -1,0 +1,74 @@
+---
+slug: nvidia-nemotron-labs-cascade-3-30b-a3b
+name: Nemotron-Labs Cascade-3
+provider: nvidia
+releaseDate: 2026-12-18
+contextWindow: 1048576
+modalities: [text]
+availability: [open-weights]
+strengths: [open-weights, coding, agentic-tasks, cost-efficiency]
+officialDocs: https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B
+tweetIds: []
+benchmarks:
+  - name: Terminal-Bench 2.1
+    score: 85.3
+    max: 100
+    source: https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B
+    reportedBy: vendor
+  - name: SWE-bench Verified
+    score: 75.7
+    max: 100
+    source: https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B
+    reportedBy: vendor
+  - name: GPQA Diamond
+    score: 84.8
+    max: 100
+    source: https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B
+    reportedBy: vendor
+---
+
+## When to reach for Nemotron-Labs Cascade-3
+
+Nemotron-Labs Cascade-3 (December 18, 2026) is a small open-weight model that
+NVIDIA trained for coding agents. Only about 3B of its roughly 30B parameters are
+active at a time, which keeps it cheap to run.
+
+- Self-hosted coding agents. On NVIDIA's own coding tests it scores higher than the
+  company's much larger [Nemotron 3.5 Super VL](/models/nvidia-nemotron-3-5-super-vl).
+- Running on one GPU, as NVIDIA's own example does. The full weights are about 63 GB,
+  so smaller cards need a compressed version.
+- Commercial products: the OpenMDW 1.1 licence allows commercial use.
+
+It is a specialist. For images, video or general reasoning, Nemotron 3.5 Super VL is
+the better NVIDIA model.
+
+## Specs & cost
+
+- **Weights:** `nvidia/Nemotron-Labs-Cascade-3-30B-A3B` on Hugging Face.
+- **Architecture:** mixture-of-experts, about 31.6B total parameters with about 3B
+  active, on a hybrid Mamba-2 and Transformer design.
+- **Context:** 1,048,576 tokens.
+- **Inputs:** text only.
+- **Licence:** OpenMDW 1.1 (open weights).
+
+> No per-token pricing: you host it.
+>
+> The context window and scores come from NVIDIA's model card, read through search
+> results. The release date, parameter counts, file size and licence are where
+> several independent reports agree.
+
+## Benchmark notes
+
+All three scores are NVIDIA's own. The coding tests were run inside agent tools such
+as mini-swe-agent and Claude Code, so results depend on that setup. NVIDIA has not
+published its technical report yet.
+
+**Terminal-Bench 2.1 (85.3)** is the highest recorded here for that version, but few
+current models are listed on it. Many newer models are tested on version 4 instead,
+so this is not a lead over them.
+
+It has no [leaderboard](/leaderboard) score yet.
+
+## Official resources
+
+- [Model card](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B)
