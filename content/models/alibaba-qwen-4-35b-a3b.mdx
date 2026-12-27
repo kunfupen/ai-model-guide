@@ -3,16 +3,21 @@ slug: alibaba-qwen-4-35b-a3b
 name: Qwen4-35B-A3B
 provider: alibaba
 releaseDate: 2026-12-04
-contextWindow: 1000000
-modalities: [text]
+contextWindow: 1048576
+modalities: [text, vision, video]
 pricing:
   inputPer1M: 0.06
   outputPer1M: 0.36
 availability: [api, open-weights]
 strengths: [open-weights, cost-efficiency, long-context]
-officialDocs: https://huggingface.co/Qwen
+officialDocs: https://huggingface.co/Qwen/Qwen4-35B-A3B
 tweetIds: []
-benchmarks: []
+benchmarks:
+  - name: GPQA Diamond
+    score: 86.9
+    max: 100
+    source: https://huggingface.co/Qwen/Qwen4-35B-A3B
+    reportedBy: vendor
 ---
 
 ## When to reach for Qwen4-35B-A3B
@@ -38,7 +43,8 @@ announced an open-weight Qwen4-27B, so this model is not marked as replacing it.
 - **Architecture:** mixture-of-experts, about 35B total parameters. The active
   count is reported as about 3B in most coverage; one report citing the model
   card gives about 3.8B, plus a separate embedding table.
-- **Context:** up to 1,000,000 tokens.
+- **Context:** 1,048,576 tokens.
+- **Inputs:** text, image and video.
 - **Licence:** Apache 2.0 (open weights), in BF16 and FP8.
 - **Release date:** Qwen's announcement is dated December 4 (China time); some
   outlets give December 3, US time.
@@ -51,15 +57,19 @@ announced an open-weight Qwen4-27B, so this model is not marked as replacing it.
 > Model Studio price list, read through search results. Its model card and blog
 > could not be reached from the environment that wrote this page. The other values
 > are where several independent reports agree (Pandaily, Emergent, Sulat,
-> TechResearchOnline). Coverage describes the model as natively multimodal, but
-> its input types could not be confirmed, so only text is listed.
+> TechResearchOnline). The input types and exact context window are where
+> OpenRouter's listing and independent reports agree.
 
 ## Benchmark notes
 
-**No benchmarks are recorded.** Its Artificial Analysis Intelligence Index score
-is on the [leaderboard](/leaderboard).
+**GPQA Diamond (86.9)** is Alibaba's own figure from its model card, as relayed by
+several independent write-ups. Its Artificial Analysis Intelligence Index score is on
+the [leaderboard](/leaderboard).
+
+NVIDIA lists 85.7 on Terminal-Bench 2.1 for this model in a comparison table. That
+figure couldn't be traced to Alibaba, so it isn't recorded.
 
 ## Official resources
 
-- [Qwen on Hugging Face](https://huggingface.co/Qwen)
+- [Qwen4-35B-A3B on Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B)
 - [Qwen](https://qwen.ai)
