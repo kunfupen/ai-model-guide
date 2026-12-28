@@ -10,10 +10,10 @@ import { ProviderLogo } from "./ProviderLogo";
 const TOP_N = 3;
 
 /** Three short answers to "which one?", taken straight from the table below. */
-export function LeaderboardHighlights({ rows }: { rows: LeaderboardRow[] }) {
+export function LeaderboardHighlights({ rows, best }: { rows: LeaderboardRow[]; best: string }) {
   const score = (r: LeaderboardRow) => r.intelligence && String(r.intelligence.score);
   const cards = [
-    { title: "Highest intelligence", rows, value: score },
+    { title: best, rows, value: score },
     {
       title: "Best open weights",
       rows: queryLeaderboard(rows, { ...DEFAULT_QUERY, weights: ["open"] }),

@@ -113,6 +113,18 @@ export const IntelligenceIndexSchema = z.object({
 });
 export type IntelligenceIndex = z.infer<typeof IntelligenceIndexSchema>;
 
+/** The parts the site uses of a finished AMG Eval run (evals/results/<slug>.json). */
+export const AmgEvalResultSchema = z.object({
+  benchmark: z.string().startsWith("AMG Eval v"),
+  /** Stands for the exact tasks. Scores on different tasks can't be compared. */
+  tasks: z.string().min(1),
+  effort: z.string().nullable(),
+  score: z.number().min(0).max(100),
+  /** How far the score could move with other tasks, in points. */
+  margin: z.number().nonnegative(),
+});
+export type AmgEvalResult = z.infer<typeof AmgEvalResultSchema>;
+
 export const ToolCategory = z.enum([
   "ide",
   "runner",

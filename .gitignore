@@ -46,3 +46,6 @@ next-env.d.ts
 /.claude/settings.local.json
 /.claude/*.local.json
 .claude/.last-model-check
+
+# replies from AMG Eval runs
+/evals/.cache/

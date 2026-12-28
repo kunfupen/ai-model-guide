@@ -39,9 +39,10 @@ publishing a number we can't stand behind.
   └──────────────────────────┬────────────────────────────────┘
                              │
   ┌─ 4. SCORE ───────────────────────────────────────────────┐
-  │  Add the wire ID to evals/models.json, then run the       │
-  │  "Run AMG Eval" workflow.                                 │
-  │  evals/run-eval.mjs → our own seeded suite → 0-100        │
+  │  Add its OpenRouter ID and host to evals/models.json,     │
+  │  then run the "Run AMG Eval" workflow. It costs money, so │
+  │  a person starts it and sets the budget.                  │
+  │  evals/run-eval.mjs → our own 150 tasks → 0-100           │
   │  → recorded into the MDX → appears on the Benchmarks tab  │
   │  → opens a PR for review                                  │
   └───────────────────────────────────────────────────────────┘
@@ -129,7 +130,7 @@ Benchmarks are intentionally **optional** in the spec. The scaffolder writes
 
 Every automated path here is built around that. The tracker reports *candidates*,
 not confirmed releases. The scaffolder defaults to no benchmarks. The eval runner
-refuses to record a score from a run with API failures. When a provider publishes
+only records a score when every task got a reply. When a provider publishes
 only a variant (MMLU-Pro rather than MMLU, SWE-bench Pro rather than Verified),
 the correct action is to leave the cell empty and say why on the model page — the
 Benchmarks tab already renders coverage counts and an "Awaiting published scores"
@@ -163,5 +164,5 @@ in the workflow — every update then arrives as a PR instead.
 
 Every layer enforces this independently: the agent's system prompt states it, the
 validator rejects violations, the scaffolder defaults to no benchmarks, the eval
-runner refuses to record a score from a run with API failures, and the UI marks
+runner only records a score when every task got a reply, and the UI marks
 anything unverified and bars it from ranking.

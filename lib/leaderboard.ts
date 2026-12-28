@@ -1,5 +1,11 @@
 import { modelCategory } from "./modelCategory";
-import type { IntelligenceIndex, ModelFrontmatter, Provider } from "./schemas";
+import type { ModelFrontmatter, Provider } from "./schemas";
+
+/** What a model is ranked by: 0 to 100, how it was earned, and where to see it. */
+export type Score = { score: number; config?: string; source: string };
+
+/** How the score column introduces itself. */
+export type ScoreColumn = { label: string; unit: string; linkTitle: string };
 
 export type LeaderboardRow = {
   slug: string;
@@ -10,7 +16,7 @@ export type LeaderboardRow = {
   openWeights: boolean;
   /** Place by intelligence, 1 = highest. Ties share a place. Null if unscored. */
   rank: number | null;
-  intelligence: IntelligenceIndex["scores"][string] | null;
+  intelligence: Score | null;
   /** USD per 1M tokens, at the lab's standard rate. */
   price: { input: number; output: number; blended: number } | null;
 };
@@ -62,20 +68,20 @@ function blendedPrice(input: number, output: number): number {
 /**
  * Every current language model, ranked by intelligence. Superseded models are
  * left out, as they are from the benchmark rankings, and so are image, audio
- * and video generators, which the index doesn't cover.
+ * and video generators, which these scores don't cover.
  */
 export function buildLeaderboard(
   models: ModelFrontmatter[],
-  index: IntelligenceIndex,
+  scoreOf: Record<string, Score>,
 ): LeaderboardRow[] {
   const listed = models.filter((m) => {
     const kind = modelCategory(m)?.label;
     return !m.supersededBy && (!kind || kind === "Coding");
   });
-  const scores = listed.flatMap((m) => index.scores[m.slug]?.score ?? []);
+  const scores = listed.flatMap((m) => scoreOf[m.slug]?.score ?? []);
 
   const rows = listed.map((m): LeaderboardRow => {
-    const intelligence = index.scores[m.slug] ?? null;
+    const intelligence = scoreOf[m.slug] ?? null;
     return {
       slug: m.slug,
       name: m.name.replace(/\s*\(preview\)/i, ""),

@@ -5,6 +5,7 @@ import {
   formatPrice,
   type LeaderboardQuery,
   type LeaderboardRow,
+  type ScoreColumn,
   type SortDir,
   type SortKey,
 } from "@/lib/leaderboard";
@@ -67,13 +68,12 @@ function SortArrow({ dir }: { dir: SortDir | null }) {
 export function LeaderboardTable({
   rows,
   query,
-  version,
+  column,
   onSort,
 }: {
   rows: LeaderboardRow[];
   query: LeaderboardQuery;
-  /** Intelligence Index version, shown under the column name. */
-  version: string;
+  column: ScoreColumn;
   onSort?: (key: SortKey) => void;
 }) {
   const sortHeader = (
@@ -130,7 +130,7 @@ export function LeaderboardTable({
               <span className="sr-only">Rank by intelligence</span>
             </th>
             {sortHeader("name", "Model", undefined, { className: PINNED_MODEL })}
-            {sortHeader("intelligence", "Intelligence", `Index v${version}`)}
+            {sortHeader("intelligence", column.label, column.unit)}
             {sortHeader("price", "Blended price", "$ per 1M tokens", { right: true })}
             {sortHeader("input", "Input", "$ per 1M", { right: true })}
             {sortHeader("output", "Output", "$ per 1M", { right: true })}
@@ -176,7 +176,7 @@ export function LeaderboardTable({
                     href={row.intelligence.source}
                     target="_blank"
                     rel="noreferrer"
-                    title="See this score at Artificial Analysis"
+                    title={column.linkTitle}
                     className="group block w-24 sm:w-36"
                   >
                     <span className="flex items-center gap-2.5">

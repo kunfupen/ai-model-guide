@@ -91,7 +91,7 @@ jobs:
               '1. Verify against the provider\'s official docs — a docs page can mention an alias, a retired model, or a variant.',
               '2. `node scripts/scaffold-model.mjs --spec spec.json` (see `docs/AGENTIC-TRACKING.md`).',
               '3. `pnpm build` to validate the frontmatter.',
-              '4. Add the API model ID to `evals/models.json`, then run the **Run AMG Eval** workflow to score it.',
+              '4. Add its OpenRouter ID and host to `evals/models.json`, then run the **Run AMG Eval** workflow to score it.',
               '',
               '> Never invent benchmark numbers. Omit a score rather than guess it.',
             ].join('\n');
