@@ -56,12 +56,11 @@ Step 3 — INGEST confirmed releases:
   Validate with: pnpm build
 
 Step 4 — SCORE on our own benchmark:
-  Add the wire model ID to evals/models.json (mark "verified": false until
-  confirmed against provider docs), then:
-    pnpm eval:self-test                       # must pass first
-    pnpm eval -- --model <slug> --record      # needs the provider API key
-  If no API key is available in this environment, skip scoring and say so — the
-  "Run AMG Eval" GitHub workflow can do it later.
+  Add the model's OpenRouter ID and host to evals/models.json, then check it with
+    pnpm eval --dry-run --model <slug>        # free, needs no key
+  A real run costs money. Only start one if the user has approved a budget for it:
+    pnpm eval --model <slug> --budget <USD> --record
+  Otherwise skip scoring and say so.
 
 Step 5 — SHIP:
   Branch (model-updates/<today>), commit with sources in the message, push, and

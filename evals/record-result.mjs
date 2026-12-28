@@ -1,74 +1,30 @@
-// Writes AMG Eval scores into the model MDX files as a normal benchmark entry,
-// so the score flows into the Benchmarks tab, the model card headline bar, and
-// the coverage counts with no other code changes.
-//
-// Edits the frontmatter as text (rather than re-serialising via gray-matter) to
-// keep diffs minimal and preserve the hand-written formatting of every other field.
+// Puts a finished run on the site: the details go to evals/results/<slug>.json and
+// the score into the model's page. The page is edited as text, so nothing else in
+// its hand-written frontmatter moves.
 
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { MODELS_DIR } from "../scripts/lib/catalog.mjs";
+import { MODELS_DIR, REPO_ROOT } from "../scripts/lib/catalog.mjs";
 
-const RESULTS_URL = "https://github.com/kunfupen/ai-model-guide/tree/main/evals";
+const RESULTS_URL = "https://github.com/kunfupen/ai-model-guide/blob/main/evals/results";
 
-function upsertBenchmark(source, { name, score, sourceUrl }) {
-  const fmMatch = source.match(/^---\n([\s\S]*?)\n---\n/);
-  if (!fmMatch) throw new Error("No frontmatter found");
-  let fm = fmMatch[1];
-
-  const entry =
-    `  - name: ${name}\n` +
-    `    score: ${score}\n` +
-    `    max: 100\n` +
-    `    source: ${sourceUrl}`;
-
-  // Remove any previous entry for this benchmark so re-runs replace, not stack.
-  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  fm = fm.replace(new RegExp(`\\n  - name: ${escaped}\\n(?:    .*\\n?)*`, "g"), "\n");
-
-  if (/^benchmarks:\s*\[\]\s*$/m.test(fm)) {
-    fm = fm.replace(/^benchmarks:\s*\[\]\s*$/m, `benchmarks:\n${entry}`);
-  } else if (/^benchmarks:\s*$/m.test(fm)) {
-    fm = fm.replace(/^benchmarks:\s*$/m, `benchmarks:\n${entry}`);
-  } else {
-    // Append to the end of the existing benchmarks block.
-    fm = fm.replace(/(^benchmarks:\n(?:(?:  - name:.*|    .*)\n?)*)/m, (block) => `${block.replace(/\n*$/, "")}\n${entry}\n`);
-  }
-
-  return source.replace(fmMatch[0], `---\n${fm.replace(/\n+$/, "")}\n---\n`);
+/** Set a page's AMG Eval score, replacing one from any earlier version of the test. */
+export function withScore(page, { benchmark, score, source }) {
+  const match = page.match(/^---\n([\s\S]*?\n)---\n/);
+  if (!match) throw new Error("The page has no frontmatter");
+  const entry = `  - name: ${benchmark}\n    score: ${score}\n    max: 100\n    source: ${source}\n`;
+  const others = match[1].replace(/^  - name: "?AMG Eval v.*\n(?:    .*\n)*/gm, "");
+  if (!/^benchmarks:/m.test(others)) throw new Error("The page has no benchmarks field");
+  const frontmatter = others.replace(/^benchmarks:.*\n(?:  .*\n)*/m, (block) => `${block.replace(/^benchmarks:.*\n/, "benchmarks:\n")}${entry}`);
+  return page.replace(match[0], () => `---\n${frontmatter}---\n`);
 }
 
-export async function recordScores(records) {
-  let written = 0;
-  for (const rec of records) {
-    if (!rec) continue;
-    if (rec.apiFailureCount > 0) {
-      console.warn(`Not recording ${rec.slug}: ${rec.apiFailureCount} API failure(s) make the score unreliable.`);
-      continue;
-    }
-    const file = path.join(MODELS_DIR, `${rec.slug}.mdx`);
-    let source;
-    try {
-      source = await fs.readFile(file, "utf8");
-    } catch {
-      console.warn(`Not recording ${rec.slug}: ${path.basename(file)} not found.`);
-      continue;
-    }
-    const next = upsertBenchmark(source, {
-      name: rec.benchmark,
-      score: rec.overall,
-      sourceUrl: RESULTS_URL,
-    });
-    if (next !== source) {
-      await fs.writeFile(file, next, "utf8");
-      written++;
-      console.log(`Recorded ${rec.benchmark} ${rec.overall} into ${path.basename(file)}`);
-    }
-  }
-  if (written) {
-    console.log(`\nUpdated ${written} model page(s). Run \`pnpm build\` to validate.`);
-  }
-  return written;
+export async function record(slug, summary) {
+  const page = path.join(MODELS_DIR, `${slug}.mdx`);
+  const results = path.join(REPO_ROOT, "evals", "results", `${slug}.json`);
+  const source = `${RESULTS_URL}/${slug}.json`;
+  await fs.writeFile(page, withScore(await fs.readFile(page, "utf8"), { ...summary, source }));
+  await fs.mkdir(path.dirname(results), { recursive: true });
+  await fs.writeFile(results, `${JSON.stringify(summary, null, 2)}\n`);
+  console.log(`Recorded ${summary.benchmark}: ${summary.score} for ${slug}`);
 }
-
-export { upsertBenchmark };

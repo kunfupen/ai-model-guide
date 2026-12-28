@@ -9,6 +9,7 @@ import {
   sortBy,
   type LeaderboardQuery,
   type LeaderboardRow,
+  type ScoreColumn,
   type Weights,
 } from "@/lib/leaderboard";
 import { PROVIDER_OPTIONS } from "./FilterBar";
@@ -20,10 +21,10 @@ const WEIGHTS_OPTIONS: { value: Weights; label: string }[] = [
   { value: "proprietary", label: "Proprietary" },
 ];
 
-type Props = { rows: LeaderboardRow[]; version: string };
+type Props = { rows: LeaderboardRow[]; column: ScoreColumn };
 
 /** The leaderboard with its sort and filters kept in the URL, so views can be shared. */
-export function LeaderboardClient({ rows, version }: Props) {
+export function LeaderboardClient({ rows, column }: Props) {
   const searchParams = useSearchParams();
   const query = parseLeaderboardQuery(new URLSearchParams(searchParams.toString()));
 
@@ -37,7 +38,7 @@ export function LeaderboardClient({ rows, version }: Props) {
   };
 
   return (
-    <LeaderboardView rows={rows} version={version} query={query} onChange={setQuery} />
+    <LeaderboardView rows={rows} column={column} query={query} onChange={setQuery} />
   );
 }
 
@@ -47,7 +48,7 @@ export function LeaderboardClient({ rows, version }: Props) {
  */
 export function LeaderboardView({
   rows,
-  version,
+  column,
   query = DEFAULT_QUERY,
   onChange,
 }: Props & {
@@ -130,7 +131,7 @@ export function LeaderboardView({
         <LeaderboardTable
           rows={shown}
           query={query}
-          version={version}
+          column={column}
           onSort={(key) => onChange?.(sortBy(query, key))}
         />
       ) : (

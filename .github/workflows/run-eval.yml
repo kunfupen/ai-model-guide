@@ -1,10 +1,8 @@
 name: Run AMG Eval
 
-# Scores models on our own benchmark suite and opens a PR with the results.
-#
-# The self-test runs on every push (free, no keys) so a broken suite or grader
-# can never reach main. The scored run is manual/opt-in because it spends real
-# API credits.
+# The self-test runs on every change. It's free, needs no key, and stops a broken
+# task or grader from reaching main. Scoring a model costs money, so that part only
+# runs when someone starts it by hand and says how much it may spend.
 on:
   push:
     paths:
@@ -17,24 +15,23 @@ on:
   workflow_dispatch:
     inputs:
       model:
-        description: "Catalog slug to score (blank = every model in evals/models.json)"
+        description: "Page to score, e.g. openai-gpt-6-luna. Separate several with commas. Leave empty for all."
         type: string
         required: false
-      seed:
-        description: "Suite seed — change it for a fresh, equally hard exam"
+      budget:
+        description: "The most to spend, in US dollars"
         type: string
-        default: "20260724"
-      record:
-        description: "Write scores into the model pages and open a PR"
+        default: "5"
+        required: true
+      pilot:
+        description: "Only a taste: 30 of the 150 tasks, nothing is recorded"
         type: boolean
-        default: true
+        default: false
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
-  # Always-on, free: proves every task is solvable and every grader is correct.
   self-test:
     runs-on: ubuntu-latest
     steps:
@@ -44,13 +41,16 @@ jobs:
           node-version: 22
       - uses: pnpm/action-setup@v4
       - run: pnpm install --frozen-lockfile
-      - name: Suite self-test (reference answers must score 100%)
-        run: node evals/run-eval.mjs --self-test --seed ${{ inputs.seed || '20260724' }}
+      - run: pnpm eval:self-test
 
   score:
     needs: self-test
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -59,37 +59,41 @@ jobs:
       - uses: pnpm/action-setup@v4
       - run: pnpm install --frozen-lockfile
 
+      # Models that finished are still recorded if a later one fails or the money runs out.
       - name: Run the eval
+        id: eval
+        continue-on-error: true
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MODEL: ${{ inputs.model }}
+          BUDGET: ${{ inputs.budget }}
+          MODE: ${{ inputs.pilot && '--pilot' || '--record' }}
         run: |
-          node evals/run-eval.mjs \
-            ${{ inputs.model && format('--model {0}', inputs.model) || '--all' }} \
-            --seed ${{ inputs.seed }} \
-            ${{ inputs.record && '--record' || '' }}
+          if [ -n "$MODEL" ]; then
+            pnpm eval --model "$MODEL" --budget "$BUDGET" "$MODE"
+          else
+            pnpm eval --all --budget "$BUDGET" "$MODE"
+          fi
 
       - name: Validate the catalog still builds
         run: pnpm build
 
       - name: Open a PR with the scores
-        if: inputs.record
+        if: ${{ !inputs.pilot }}
         uses: peter-evans/create-pull-request@v6
         with:
           branch: eval/amg-scores-${{ github.run_number }}
-          title: "AMG Eval results (seed ${{ inputs.seed }})"
-          commit-message: "Record AMG Eval scores (seed ${{ inputs.seed }})"
+          title: "AMG Eval results"
+          commit-message: "Record AMG Eval scores"
           labels: benchmarks
           body: |
-            Automated AMG Eval run.
+            Scores from a run of our own test, for `${{ inputs.model || 'every model' }}`.
 
-            - Suite seed: `${{ inputs.seed }}`
-            - Target: `${{ inputs.model || 'all registered models' }}`
-            - Raw per-task results are committed under `evals/results/`.
+            Only models that finished all 150 tasks are included. The details are in
+            `evals/results/`, and `evals/README.md` explains the test.
 
-            Scores are only recorded for runs with **zero API-layer failures** —
-            a model that errored mid-run is skipped rather than scored low.
-
-            Methodology: `evals/README.md`.
+      - name: Report an unfinished run
+        if: steps.eval.outcome == 'failure'
+        run: |
+          echo "At least one model didn't finish. See the step 'Run the eval'."
+          exit 1

@@ -2,9 +2,11 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import {
+  AmgEvalResultSchema,
   IntelligenceIndexSchema,
   ModelFrontmatterSchema,
   ToolFrontmatterSchema,
+  type AmgEvalResult,
   type IntelligenceIndex,
   type ModelFrontmatter,
   type ToolFrontmatter,
@@ -13,6 +15,7 @@ import {
 const MODELS_DIR = path.join(process.cwd(), "content", "models");
 const TOOLS_DIR = path.join(process.cwd(), "content", "tools");
 const INDEX_FILE = path.join(process.cwd(), "content", "intelligence-index.json");
+const AMG_EVAL_DIR = path.join(process.cwd(), "evals", "results");
 
 export type Model = {
   frontmatter: ModelFrontmatter;
@@ -99,6 +102,29 @@ export async function getIntelligenceIndex(): Promise<IntelligenceIndex> {
     );
   }
   return result.data;
+}
+
+/**
+ * Scores on our own test, by model slug. Fails the build on bad data, a slug with no
+ * model page, or scores on different tasks, which can't be ranked together.
+ */
+export async function getAmgEval(): Promise<Record<string, AmgEvalResult>> {
+  const files = await fs.readdir(AMG_EVAL_DIR).catch(() => []);
+  const slugs = new Set(await getAllModelSlugs());
+  const results: Record<string, AmgEvalResult> = {};
+  for (const file of files.filter((f) => f.endsWith(".json"))) {
+    const slug = file.replace(/\.json$/, "");
+    const result = AmgEvalResultSchema.safeParse(
+      JSON.parse(await fs.readFile(path.join(AMG_EVAL_DIR, file), "utf8")),
+    );
+    if (!result.success) throw new Error(`Invalid evals/results/${file}: ${result.error.message}`);
+    if (!slugs.has(slug)) throw new Error(`evals/results/${file} is for a model that is not in the catalog`);
+    results[slug] = result.data;
+  }
+  if (new Set(Object.values(results).map((r) => r.tasks)).size > 1) {
+    throw new Error("evals/results mixes scores on different tasks. Run the older ones again.");
+  }
+  return results;
 }
 
 export async function getAllToolSlugs(): Promise<string[]> {

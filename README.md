@@ -71,6 +71,9 @@ Prices, context and the rest come from model frontmatter; the scores live in
   same version as the file. When a new version ships, replace `version` and every
   score together.
 
+The leaderboard can also rank by [AMG Eval](evals/README.md), this site's own test. Set
+`RANKED_BY` in [`app/leaderboard/ranking.tsx`](app/leaderboard/ranking.tsx).
+
 ## Deploy
 
 Pushes to `main` deploy automatically via Vercel.

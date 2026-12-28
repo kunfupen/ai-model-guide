@@ -3,12 +3,15 @@ import type { ModelFrontmatter } from "@/lib/schemas";
 import { BenchmarkSection, type BenchmarkRow } from "./BenchmarkSection";
 import { ProviderChip } from "./ProviderChip";
 
+/** Our own test. Keep the version in step with evals/suite.mjs. */
+const AMG_EVAL = "AMG Eval v2.0";
+
 // Preferred display order; anything else falls to the end, alphabetically.
 // Live benchmarks first, then saturated ones. MMLU and HumanEval are kept for
 // historical context but no longer separate frontier models — top scores cluster
 // in the high 80s/90s — so they rank last and are labelled as legacy.
 const BENCHMARK_ORDER = [
-  "AMG Eval v1.0",
+  AMG_EVAL,
   "SWE-bench Verified",
   "GPQA Diamond",
   "Terminal-Bench 2.1",
@@ -20,7 +23,7 @@ const BENCHMARK_ORDER = [
 const LEGACY = new Set(["MMLU", "HumanEval"]);
 
 const BENCHMARK_BLURB: Record<string, string> = {
-  "AMG Eval v1.0": "Our own suite — seeded tasks, run in-house",
+  [AMG_EVAL]: "Our own test: logic, code, long documents and exact instructions",
   MMLU: "Broad multitask knowledge — saturated, no longer differentiating",
   HumanEval: "Python code generation — saturated, no longer differentiating",
   "SWE-bench Verified": "Resolving real GitHub issues",
@@ -30,7 +33,7 @@ const BENCHMARK_BLURB: Record<string, string> = {
 };
 
 /** Benchmarks we run ourselves get a "first-party" marker on the tab. */
-const FIRST_PARTY = new Set(["AMG Eval v1.0"]);
+const FIRST_PARTY = new Set([AMG_EVAL]);
 
 function orderBenchmarks(names: string[]): string[] {
   return names.slice().sort((a, b) => {
