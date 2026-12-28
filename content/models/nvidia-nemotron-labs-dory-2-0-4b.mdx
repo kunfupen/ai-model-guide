@@ -1,0 +1,68 @@
+---
+slug: nvidia-nemotron-labs-dory-2-0-4b
+name: Nemotron-Labs Dory2.0 4B
+provider: nvidia
+releaseDate: 2026-12-22
+contextWindow: 256000
+modalities: [text]
+availability: [open-weights]
+strengths: [open-weights, on-device, reasoning, coding]
+officialDocs: https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16
+tweetIds: []
+benchmarks:
+  - name: SWE-bench Verified
+    score: 65.5
+    max: 100
+    source: https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF
+    reportedBy: vendor
+  - name: GPQA Diamond
+    score: 75.6
+    max: 100
+    source: https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF
+    reportedBy: vendor
+---
+
+## When to reach for Nemotron-Labs Dory2.0 4B
+
+Nemotron-Labs Dory2.0 4B (December 22, 2026) is a small open-weight research model
+from NVIDIA with an unusual design. It can run its middle layers up to four times
+before it answers. Each extra loop makes it more accurate and slower.
+
+- Small hardware: it has only 4B parameters.
+- Choosing speed or accuracy for each request, without switching models.
+- Commercial products: the OpenMDW 1.1 licence allows commercial use.
+
+It is a research release and takes some setting up. When it came out, running it in
+vLLM needed a separate branch linked from the model card. For everyday local use,
+[Gemma 4 12B](/models/google-gemma-4-12b) is easier to start with.
+
+## Specs & cost
+
+- **Weights:** `nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16` on Hugging Face, plus
+  compressed NVFP4 and GGUF versions.
+- **Architecture:** 4B parameters, mixing attention with Gated DeltaProduct layers. A
+  block of 24 layers is the part that repeats.
+- **Loops:** one to four, set per request. NVIDIA suggests starting with two.
+- **Context:** up to 256K tokens.
+- **Inputs:** text, meant for English and code.
+- **Licence:** OpenMDW 1.1 (open weights).
+
+> No per-token pricing: you host it.
+>
+> The specs and scores come from NVIDIA's model cards and documentation, read through
+> search results.
+
+## Benchmark notes
+
+Both scores are NVIDIA's own, and both use all four loops. Fewer loops score lower:
+
+- **Two loops**, NVIDIA's suggested start: 61.5 on SWE-bench Verified and 72.5 on GPQA
+  Diamond.
+- **One loop:** 47.1 and 65.7.
+
+It has no [leaderboard](/leaderboard) score yet.
+
+## Official resources
+
+- [Model card](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16)
+- [NVIDIA's research page](https://research.nvidia.com/labs/nemotron/dory2.0/)

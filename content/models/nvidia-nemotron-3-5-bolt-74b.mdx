@@ -1,0 +1,75 @@
+---
+slug: nvidia-nemotron-3-5-bolt-74b
+name: Nemotron 3.5 Bolt 74B
+provider: nvidia
+releaseDate: 2026-10-15
+contextWindow: 256000
+modalities: [text, vision, video]
+availability: [open-weights]
+strengths: [open-weights, on-device, agentic-tasks, multimodal]
+officialDocs: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB
+tweetIds: []
+benchmarks:
+  - name: GPQA Diamond
+    score: 86.43
+    max: 100
+    source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB
+    reportedBy: vendor
+  - name: Terminal-Bench 2.1
+    score: 50.98
+    max: 100
+    source: https://arxiv.org/abs/2610.33039
+    reportedBy: vendor
+---
+
+## When to reach for Nemotron 3.5 Bolt 74B
+
+Nemotron 3.5 Bolt 74B (October 15, 2026) is NVIDIA's open-weight model for running
+agents on your own computer. NVIDIA made it by shrinking
+[Nemotron 3.5 Super VL](/models/nvidia-nemotron-3-5-super-vl) until its weights fit on
+a 24 GB graphics card.
+
+- Private, local agents that also need to read images or video.
+- Hard questions without a server: it scores 86.43 on GPQA Diamond, close to the full
+  Super VL.
+- Commercial products: the OpenMDW 1.1 licence allows commercial use.
+
+If you do have a server, Super VL is stronger and takes far longer inputs. For coding
+agents, newer and smaller models do better on NVIDIA's own tests:
+[Nemotron-Labs Cascade-3](/models/nvidia-nemotron-labs-cascade-3-30b-a3b) and
+[Qwen4-35B-A3B](/models/alibaba-qwen-4-35b-a3b) both score above 85 on Terminal-Bench
+2.1, against 51 here.
+
+## Specs & cost
+
+- **Weights:** `nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB` on Hugging Face, with a
+  GGUF version for llama.cpp.
+- **Architecture:** mixture-of-experts, 74B total parameters with about 9B active. Most
+  of them are stored at roughly 2 bits each, which brings 148 GB down to 22.1 GB.
+- **Memory:** the weights take most of a 24 GB card, so there is little room left for
+  long prompts.
+- **Context:** up to 256K tokens. NVIDIA says some setups use less to save memory.
+- **Inputs:** text, image and video, with text output.
+- **Licence:** OpenMDW 1.1 (open weights).
+- **Smaller versions:** Bolt E4B (October 23) and Bolt E2B (December 4) are for
+  assistants on small devices. They are built on Google's Gemma 4, not on this model.
+
+> No per-token pricing: you host it.
+>
+> The specs and scores come from NVIDIA's model card and technical report, read
+> through search results.
+
+## Benchmark notes
+
+Both scores are NVIDIA's own, for the 24 GB version. The full-size version scores
+88.83 on **GPQA Diamond**. Across nine tests, NVIDIA puts Bolt about 3 points below
+Super VL on average.
+
+No SWE-bench Verified score was found, and it has no [leaderboard](/leaderboard) score
+yet.
+
+## Official resources
+
+- [Model card](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB)
+- [NVIDIA announcement](https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/)
+- [Technical report](https://arxiv.org/abs/2610.33039)

@@ -1,0 +1,73 @@
+---
+slug: nvidia-nemotron-3-5-lightning
+name: Nemotron 3.5 Lightning
+provider: nvidia
+releaseDate: 2026-08-11
+contextWindow: 1000000
+modalities: [text]
+availability: [open-weights]
+strengths: [open-weights, speed, agentic-tasks, long-context]
+officialDocs: https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b/modelcard
+tweetIds: []
+benchmarks:
+  - name: GPQA Diamond
+    score: 75.44
+    max: 100
+    source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+    reportedBy: vendor
+  - name: SWE-bench Verified
+    score: 51.56
+    max: 100
+    source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+    reportedBy: vendor
+  - name: Terminal-Bench 2.1
+    score: 24.58
+    max: 100
+    source: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+    reportedBy: vendor
+---
+
+## When to reach for Nemotron 3.5 Lightning
+
+Nemotron 3.5 Lightning (August 11, 2026) is NVIDIA's small, fast open-weight model for
+agents. Only about 3B of its 30B parameters are active at a time.
+
+- The many small steps inside an agent, while a stronger model does the planning. That
+  is the job NVIDIA built it for.
+- Running on one server card: NVIDIA tested it with 256K tokens of context on a single
+  H100.
+- Commercial products: the OpenMDW 1.1 licence allows commercial use.
+
+It is built for speed, not for hard problems. For coding agents,
+[Nemotron-Labs Cascade-3](/models/nvidia-nemotron-labs-cascade-3-30b-a3b) is the same
+size and scores far higher on NVIDIA's own tests.
+
+## Specs & cost
+
+- **Weights:** `nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16` on Hugging Face.
+  Several hosts also offer it, for example on OpenRouter as
+  `nvidia/nemotron-3.5-lightning`.
+- **Architecture:** mixture-of-experts, 30B total parameters with 3B active, on a
+  hybrid Mamba-2 and attention design.
+- **Context:** up to 1M tokens. Hosts on OpenRouter set a lower limit of 262,144.
+- **Inputs:** text only.
+- **Licence:** OpenMDW 1.1 (open weights).
+
+> No per-token pricing from NVIDIA. Hosted rates vary by provider.
+>
+> The specs and scores come from NVIDIA's model card, read through search results.
+
+## Benchmark notes
+
+All three scores are NVIDIA's own, for the full-precision version. NVIDIA's
+documentation lists a second run with slightly different results: 76.45, 52.20 and
+24.44. This page uses the model card.
+
+NVIDIA's own table puts Alibaba's similar-sized Qwen3.6-35B-A3B ahead on all three.
+
+It has no [leaderboard](/leaderboard) score yet.
+
+## Official resources
+
+- [Model card](https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b/modelcard)
+- [NVIDIA's introduction for developers](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-lightning-delivers-fast-accurate-specialized-task-execution-for-long-running-agents/)
