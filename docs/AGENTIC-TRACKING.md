@@ -78,21 +78,23 @@ pnpm track:json       # machine-readable
 
 Exit codes: `0` nothing new · `10` new model(s) · `1` hard error.
 
-Keys are **optional but recommended**. Measured coverage as built:
+Keys are **optional**. Coverage with and without them:
 
-| Provider | Without a key | With a key |
+| Lab | Without a key | With a key |
 |---|---|---|
-| Anthropic | ✅ works — two raw-markdown docs pages | ✅ exact, immediate |
-| OpenAI | ✅ works — the official `openai-openapi` spec on GitHub, which carries the model-ID enum newest-first | ✅ exact, immediate |
-| Google | ⚠️ `ai.google.dev` returns **403** to unattended clients | ✅ exact, immediate |
-| xAI | ⚠️ `docs.x.ai` returns **403** to unattended clients | ✅ exact, immediate |
+| Anthropic | ✅ two raw-markdown docs pages | ✅ exact, immediate |
+| OpenAI | ✅ the official `openai-openapi` spec on GitHub, which carries the model-ID enum newest-first | ✅ exact, immediate |
+| Google, xAI, Alibaba, DeepSeek | ✅ OpenRouter's public model list | ✅ exact, immediate |
+| Meta, Mistral, Moonshot, NVIDIA, Zhipu | ✅ OpenRouter's public model list | not supported |
+| Microsoft | ⚠️ OpenRouter lists none of its MAI models, so search for those | not supported |
 
-So with no secrets at all you get reliable detection for Anthropic and OpenAI,
-and the tracker reports the blocked sources as errors rather than pretending they
-returned nothing. Set `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `GEMINI_API_KEY` /
-`XAI_API_KEY` as repo secrets to cover all four exactly. (Those 403s were observed
-from a sandboxed network; a GitHub-hosted runner may fare better, but don't count
-on it — keys are the dependable path for Google and xAI.)
+OpenRouter lists a model once a host sells access to it. A model that is only
+published as open weights, for example on Hugging Face, won't show up here.
+
+The tracker reports a source it can't read, or one that suddenly lists no models, as
+an error rather than pretending it found nothing. For exact coverage in GitHub
+Actions, set `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `GEMINI_API_KEY` /
+`XAI_API_KEY` as repo secrets.
 
 ## Adding a detected model
 
