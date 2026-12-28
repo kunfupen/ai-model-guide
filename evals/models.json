@@ -29,6 +29,7 @@
     "mistral-large-4": { "id": "mistralai/mistral-large-4-0", "host": "mistral/zdr" },
     "moonshot-kimi-k3-1-pro": { "id": "moonshotai/kimi-k3.1-pro", "host": "moonshotai" },
     "moonshot-kimi-k3-2-flash": { "id": "moonshotai/kimi-k3.2-flash", "host": "moonshotai" },
+    "nvidia-nemotron-3-5-lightning": { "id": "nvidia/nemotron-3.5-lightning", "host": "coreweave/bf16" },
     "nvidia-nemotron-3-5-super-vl": { "id": "nvidia/nemotron-3.5-super-vl", "host": "crusoe" },
     "nvidia-nemotron-3-ultra": { "id": "nvidia/nemotron-3-ultra-550b-a55b", "host": "fireworks" },
     "openai-gpt-6-1-terra": { "id": "openai/gpt-6.1-terra", "host": "openai" },
