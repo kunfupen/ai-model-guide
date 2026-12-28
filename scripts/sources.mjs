@@ -4,39 +4,37 @@
 //   TIER 1 "api"  — the provider's own /v1/models endpoint. Exact IDs, flips the
 //                   instant a model is callable. Needs a key.
 //   TIER 2 "open" — auth-free docs/changelog pages, several of which are served
-//                   as raw markdown. Slightly laggier but costs nothing, so the
-//                   scheduled tracker works with no secrets configured at all.
+//                   as raw markdown, and OpenRouter's public model list. Slightly
+//                   laggier but costs nothing, so the scheduled tracker works with
+//                   no secrets configured at all.
 //
-// Sources were verified reachable during research; `extract` turns a payload
-// into candidate model identifiers, which are then diffed against the catalog.
+// An open source has either a `pattern` that matches model IDs in raw text, or an
+// `extract` that turns structured data into [{ id, released }]. The IDs are then
+// diffed against the catalog.
 
 /**
- * Cross-provider fallback. OpenRouter publishes an unauthenticated catalogue of
- * models from every major lab, which covers the providers whose own docs block
- * unattended clients (Google and xAI both return 403), and gives Alibaba a keyless
- * path too.
+ * OpenRouter lists models from almost every lab in one free, keyless feed. It
+ * covers labs whose own docs block unattended clients, and is the only source
+ * here for Meta, Mistral, Moonshot, NVIDIA and Zhipu.
  *
- * Honest caveat: this endpoint could NOT be reached from the sandbox this was
- * written in, so it is unverified in practice. It costs nothing and degrades
- * gracefully — a failure is logged like any other source error — but the
- * dependable fix for Google and xAI remains setting their API keys.
+ * Language models are picked by what they output, not by name, because new names
+ * such as "gemini-helium" fit no pattern. ":free", ":batch" and the like are ways
+ * to buy a model rather than separate models, so they are cut off the ID.
  */
-const OPENROUTER = {
+const openRouter = (...prefixes) => ({
   url: "https://openrouter.ai/api/v1/models",
-  // Ids look like "google/gemini-3.7-flash"; capture the part after the slash.
-  extractFor: (prefix, pattern) => (text) => {
-    try {
-      const json = JSON.parse(text);
-      return (json?.data ?? [])
-        .map((m) => String(m.id ?? ""))
-        .filter((id) => id.startsWith(prefix))
-        .map((id) => id.slice(prefix.length))
-        .filter((id) => pattern.test(id));
-    } catch {
-      return [];
-    }
-  },
-};
+  extract: (text) =>
+    JSON.parse(text)
+      .data.filter(
+        (m) =>
+          prefixes.includes(m.id.split("/")[0]) &&
+          m.architecture.output_modalities.join() === "text",
+      )
+      .map((m) => ({
+        id: m.id.split("/")[1].split(":")[0],
+        released: new Date(m.created * 1000).toISOString(),
+      })),
+});
 
 export const PROVIDER_SOURCES = {
   anthropic: {
@@ -102,8 +100,7 @@ export const PROVIDER_SOURCES = {
         })),
     },
     // NOTE: ai.google.dev returns 403 to unattended scrapers from some networks.
-    // Set GEMINI_API_KEY so the models endpoint above is used — that is the
-    // reliable path for Google. The pages below are a best-effort fallback.
+    // OpenRouter covers Google when that happens.
     open: [
       {
         url: "https://ai.google.dev/gemini-api/docs/changelog",
@@ -113,10 +110,7 @@ export const PROVIDER_SOURCES = {
         url: "https://raw.githubusercontent.com/google-gemini/cookbook/main/README.md",
         pattern: /\bgemini-\d[\d.]*(?:-[a-z]+)*\b/g,
       },
-      {
-        url: OPENROUTER.url,
-        extract: OPENROUTER.extractFor("google/", /^gemini-\d/),
-      },
+      openRouter("google"),
     ],
   },
 
@@ -130,12 +124,7 @@ export const PROVIDER_SOURCES = {
       extract: (json) =>
         (json?.data ?? []).map((m) => ({ id: m.id, name: m.id, released: null })),
     },
-    open: [
-      {
-        url: OPENROUTER.url,
-        extract: OPENROUTER.extractFor("qwen/", /^qwen/),
-      },
-    ],
+    open: [openRouter("qwen")],
   },
 
   deepseek: {
@@ -147,12 +136,7 @@ export const PROVIDER_SOURCES = {
       extract: (json) =>
         (json?.data ?? []).map((m) => ({ id: m.id, name: m.id, released: null })),
     },
-    open: [
-      {
-        url: OPENROUTER.url,
-        extract: OPENROUTER.extractFor("deepseek/", /^deepseek/),
-      },
-    ],
+    open: [openRouter("deepseek")],
   },
 
   xai: {
@@ -169,11 +153,21 @@ export const PROVIDER_SOURCES = {
         url: "https://docs.x.ai/docs/models",
         pattern: /\bgrok-\d[\d.]*(?:-[a-z]+)*\b/g,
       },
-      {
-        url: OPENROUTER.url,
-        extract: OPENROUTER.extractFor("x-ai/", /^grok-\d/),
-      },
+      openRouter("x-ai"),
     ],
+  },
+
+  meta: { label: "Meta", open: [openRouter("meta", "meta-llama")] },
+  mistral: { label: "Mistral", open: [openRouter("mistralai")] },
+  moonshot: { label: "Moonshot (Kimi)", open: [openRouter("moonshotai")] },
+  nvidia: { label: "NVIDIA", open: [openRouter("nvidia")] },
+  zhipu: { label: "Zhipu (GLM)", open: [openRouter("z-ai")] },
+
+  microsoft: {
+    label: "Microsoft",
+    // Printed in the report, so a quiet result isn't mistaken for a full check.
+    gap: "its MAI models are not listed there, so search for them",
+    open: [openRouter("microsoft")],
   },
 };
 

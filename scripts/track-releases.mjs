@@ -11,6 +11,9 @@
 // Exit codes: 0 = nothing new, 10 = new model(s) found, 1 = hard error.
 // It works with NO API keys (falls back to public docs/changelog pages); keys
 // just make detection faster and exact.
+//
+// Behind a proxy, such as in Claude Code on the web, run it with
+// NODE_USE_ENV_PROXY=1: Node's fetch ignores HTTPS_PROXY without it.
 
 import { promises as fs } from "node:fs";
 import path from "node:path";
@@ -22,6 +25,9 @@ const asJson = argv.includes("--json");
 const forGithub = argv.includes("--github");
 const seedBaseline = argv.includes("--seed-baseline");
 const TIMEOUT_MS = 30_000;
+
+/** A model listed longer ago than this is one we never catalogued, not a release. */
+const NEWS_DAYS = 60;
 
 // Delta detection.
 //
@@ -71,10 +77,21 @@ async function fetchText(url, headers = {}) {
     if (!res.ok) return { ok: false, error: `HTTP ${res.status}`, status: res.status };
     return { ok: true, text: await res.text() };
   } catch (err) {
-    return { ok: false, error: err?.name === "AbortError" ? "timeout" : String(err?.message ?? err) };
+    if (err.name === "AbortError") return { ok: false, error: "timeout" };
+    // Fetch only says "fetch failed"; the reason is the innermost cause.
+    let reason = err;
+    while (reason.cause) reason = reason.cause;
+    return { ok: false, error: reason.message };
   } finally {
     clearTimeout(timer);
   }
+}
+
+/** Most labs share one source (OpenRouter), so download each open page once. */
+const pages = new Map();
+function fetchPage(url) {
+  if (!pages.has(url)) pages.set(url, fetchText(url));
+  return pages.get(url);
 }
 
 /** Collect candidate model identifiers for one provider. */
@@ -105,22 +122,31 @@ async function probeProvider(key, spec) {
   // Tier 2: public pages. Always run — they sometimes announce before the API
   // flips, and they are the only path when no key is configured.
   for (const src of spec.open ?? []) {
-    const res = await fetchText(src.url);
+    const source = `${key} ${new URL(src.url).hostname}`;
+    const res = await fetchPage(src.url);
     if (!res.ok) {
-      errors.push(`${key} ${new URL(src.url).hostname}: ${res.error}`);
+      errors.push(`${source}: ${res.error}`);
       continue;
     }
-    // A source supplies either a regex `pattern` over raw text, or an `extract`
-    // function for structured payloads (e.g. the OpenRouter JSON catalogue).
-    const found = src.extract ? src.extract(res.text) : (res.text.match(src.pattern) ?? []);
-    for (const raw of found) {
+    let found;
+    try {
+      found = src.extract ? src.extract(res.text) : (res.text.match(src.pattern) ?? []).map((id) => ({ id }));
+    } catch (e) {
+      errors.push(`${source}: unreadable (${String(e.message).slice(0, 80)})`);
+      continue;
+    }
+    // Every lab has models listed, so finding none means the source has changed.
+    if (found.length === 0) errors.push(`${source}: no models found`);
+    for (const { id: raw, released = null } of found) {
       const id = cleanId(raw);
       if (!id || id.length < 5 || isNoise(id)) continue;
-      if (!candidates.has(id)) candidates.set(id, { id, name: id, released: null, via: "docs" });
+      const known = candidates.get(id);
+      if (known) known.released ??= released;
+      else candidates.set(id, { id, name: id, released, via: "docs" });
     }
   }
 
-  return { provider: key, label: spec.label, usedApi, candidates: [...candidates.values()], errors };
+  return { provider: key, label: spec.label, gap: spec.gap, usedApi, candidates: [...candidates.values()], errors };
 }
 
 async function main() {
@@ -134,7 +160,9 @@ async function main() {
   const state = await loadState();
   const observed = [];
   const findings = [];
+  const older = [];
   const errors = [];
+  const newsFrom = Date.now() - NEWS_DAYS * 86_400_000;
   for (const p of probes) {
     errors.push(...p.errors);
     for (const c of p.candidates) {
@@ -142,7 +170,8 @@ async function main() {
       const inCatalog = isKnown(c.id, keys) || isKnown(c.name, keys);
       const seenBefore = state.seenIds.has(c.id);
       if (!inCatalog && !seenBefore) {
-        findings.push({ provider: p.provider, label: p.label, id: c.id, name: c.name, released: c.released, via: c.via });
+        const isOld = c.released && Date.parse(c.released) < newsFrom;
+        (isOld ? older : findings).push({ provider: p.provider, label: p.label, id: c.id, name: c.name, released: c.released, via: c.via });
       }
     }
   }
@@ -154,6 +183,7 @@ async function main() {
   if (isFirstRun || seedBaseline) {
     const seeded = observed.length;
     findings.length = 0;
+    older.length = 0;
     if (!asJson) {
       console.log(`Baseline seeded with ${seeded} observed model ID(s) across ${probes.length} providers.`);
       console.log("Future runs will report only IDs that appear for the first time.\n");
@@ -166,8 +196,9 @@ async function main() {
   const report = {
     checkedAt: new Date().toISOString(),
     catalogSize: catalog.length,
-    providersProbed: probes.map((p) => ({ provider: p.provider, viaApi: p.usedApi, candidates: p.candidates.length })),
+    providersProbed: probes.map((p) => ({ provider: p.provider, viaApi: p.usedApi, candidates: p.candidates.length, gap: p.gap })),
     newModels: findings,
+    olderModels: older.map((m) => m.id),
     errors,
   };
 
@@ -177,18 +208,23 @@ async function main() {
     console.log(`Frontier tracker — ${report.checkedAt}`);
     console.log(`Catalog: ${catalog.length} models\n`);
     for (const p of report.providersProbed) {
-      console.log(`  ${p.provider.padEnd(10)} ${String(p.candidates).padStart(3)} candidates ${p.viaApi ? "(via API)" : "(via public docs)"}`);
+      const gap = p.gap ? `. Partial: ${p.gap}` : "";
+      console.log(`  ${p.provider.padEnd(10)} ${String(p.candidates).padStart(3)} candidates ${p.viaApi ? "(via API)" : "(via public docs)"}${gap}`);
     }
     if (findings.length === 0) {
-      console.log("\nNo unrecognised models. Catalog is up to date.");
+      console.log(`\nNo unrecognised models${errors.length ? " in the sources that could be read" : ". Catalog is up to date"}.`);
     } else {
       console.log(`\n${findings.length} candidate model(s) not in the catalog:\n`);
       for (const f of findings) {
-        console.log(`  [${f.label}] ${f.id}${f.released ? `  (released ${f.released.slice(0, 10)})` : ""}  via ${f.via}`);
+        console.log(`  [${f.label}] ${f.id}${f.released ? `  (listed ${f.released.slice(0, 10)})` : ""}  via ${f.via}`);
       }
       console.log("\nThese are CANDIDATES, not confirmed releases — a docs page may mention");
       console.log("an alias, a retired model, or a variant. Verify against official sources");
       console.log("before adding, and never invent benchmark numbers.");
+    }
+    if (older.length) {
+      console.log(`\n${older.length} more seen for the first time, but listed over ${NEWS_DAYS} days ago:`);
+      console.log(`  ${older.map((m) => m.id).join(", ")}`);
     }
     if (errors.length) {
       console.log(`\n${errors.length} source error(s):`);
