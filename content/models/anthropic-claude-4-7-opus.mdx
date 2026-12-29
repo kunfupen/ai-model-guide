@@ -6,8 +6,8 @@ releaseDate: 2026-02-01
 contextWindow: 200000
 modalities: [text, vision]
 pricing:
-  inputPer1M: 15
-  outputPer1M: 75
+  inputPer1M: 5
+  outputPer1M: 25
 availability: [api, claude-ai, bedrock, vertex]
 strengths: [reasoning, coding, agentic-tasks]
 officialDocs: https://docs.anthropic.com/en/docs/about-claude/models
@@ -42,8 +42,11 @@ benchmarks:
 
 ## When to reach for Opus 4.7
 
-Opus 4.7 is Anthropic's flagship model, tuned for long-horizon reasoning, agentic
-workflows, and code generation. Reach for it when:
+> Superseded by **[Claude Opus 5.6](/models/anthropic-claude-opus-5-6)** (December 21,
+> 2026), Anthropic's current Opus model, at $4 / $20.
+
+Opus 4.7 was Anthropic's flagship model at launch, tuned for long-horizon reasoning,
+agentic workflows, and code generation. Reach for it when:
 
 - A task requires multi-step planning that smaller models tend to truncate.
 - You're orchestrating tools or sub-agents and need stable behavior across many turns.

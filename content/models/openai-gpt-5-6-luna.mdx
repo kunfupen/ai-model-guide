@@ -6,8 +6,8 @@ releaseDate: 2026-07-09
 contextWindow: 1000000
 modalities: [text, vision]
 pricing:
-  inputPer1M: 1
-  outputPer1M: 6
+  inputPer1M: 0.2
+  outputPer1M: 1.2
 availability: [api, chatgpt, azure]
 strengths: [speed, cost-efficiency, classification]
 officialDocs: https://platform.openai.com/docs/models
@@ -35,8 +35,8 @@ window, which makes it a strong long-context bargain.
 ## Specs & cost
 
 - **Context:** ~1.05M tokens, 128K max output (shared across the 5.6 family).
-- **Pricing:** $1 / 1M input and $6 / 1M output. Cached-input reads are 90%
-  cheaper; cache writes bill at 1.25× input.
+- **Pricing:** $0.20 / 1M input and $1.20 / 1M output, cut from $1 / $6 at launch.
+  Cached-input reads are 90% cheaper; cache writes bill at 1.25× input.
 
 > Benchmark scores intentionally omitted: published Luna numbers vary widely by
 > reasoning-effort configuration (non-reasoning through xhigh), so there is no
