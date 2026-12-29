@@ -6,8 +6,8 @@ releaseDate: 2025-10-01
 contextWindow: 200000
 modalities: [text, vision]
 pricing:
-  inputPer1M: 0.80
-  outputPer1M: 4
+  inputPer1M: 1
+  outputPer1M: 5
 availability: [api, claude-ai, bedrock, vertex]
 strengths: [speed, cost-efficiency, classification]
 officialDocs: https://docs.anthropic.com/en/docs/about-claude/models
@@ -64,7 +64,7 @@ documents — it just won't reason about them as deeply.
 
 ## Cost intuition
 
-At roughly $0.80 input / $4 output per million tokens, a 2k-token classification call
+At $1 input / $5 output per million tokens, a 2k-token classification call
 costs a fraction of a cent. That changes which features are economically viable —
 things like "summarize every notification" or "classify every incoming email" only
 become reasonable at Haiku-scale pricing.

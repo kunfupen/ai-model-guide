@@ -6,8 +6,8 @@ releaseDate: 2026-05-20
 contextWindow: 1000000
 modalities: [text, vision, audio, video]
 pricing:
-  inputPer1M: 0.3
-  outputPer1M: 2.5
+  inputPer1M: 1.5
+  outputPer1M: 9
 availability: [api, gemini-app, vertex]
 strengths: [speed, cost-efficiency, coding]
 officialDocs: https://ai.google.dev/gemini-api/docs/models
@@ -42,9 +42,10 @@ benchmarks:
 
 ## When to reach for Gemini 3.5 Flash
 
-> Superseded by **Gemini 3.6 Flash** (July 21, 2026) — though 3.5 Flash remains
-> the cheaper tier at $0.30/$2.50 against 3.6's $1.50/$7.50, so it is still the
-> right pick when raw cost dominates.
+> Superseded by **[Gemini 3.6 Flash](/models/google-gemini-3-6-flash)** (July 21, 2026),
+> which costs less: $7.50 per 1M output tokens against $9.00, with the same $1.50 input
+> price. When raw cost matters most, use
+> [Gemini 3.5 Flash-Lite](/models/google-gemini-3-5-flash-lite) at $0.30 / $2.50.
 
 Gemini 3.5 Flash was Google's newest lightweight model when unveiled at Google I/O 2026, and
 made the default for the Gemini app and AI Mode in Search globally. It targets the sweet

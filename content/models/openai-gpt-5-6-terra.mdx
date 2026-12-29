@@ -6,9 +6,9 @@ releaseDate: 2026-07-09
 contextWindow: 1000000
 modalities: [text, vision]
 pricing:
-  inputPer1M: 2.5
-  outputPer1M: 15
-availability: [api, chatgpt, azure]
+  inputPer1M: 2
+  outputPer1M: 12
+availability: [api, azure]
 strengths: [coding, reasoning, instruction-following]
 officialDocs: https://platform.openai.com/docs/models
 supersededBy: openai-gpt-6-1-terra
@@ -24,21 +24,22 @@ benchmarks:
 ## When to reach for GPT-5.6 Terra
 
 > Superseded by **[GPT-6.1 Terra](/models/openai-gpt-6-1-terra)** (October 26,
-> 2026) at $1 / $5.
+> 2026) at $1 / $5. OpenAI removed GPT-5.6 Terra from ChatGPT on December 23, 2026,
+> but it is still available in the API.
 
 Terra is the balanced mid-tier of the GPT-5.6 family (GA July 9, 2026) — built
 for production workloads that need strong quality at sensible cost. It sits
 between the flagship **Sol** and the high-throughput **Luna**.
 
 - The everyday production workhorse for chat, coding, and agents.
-- Workloads where Sol's quality edge doesn't justify 2× the price.
+- Workloads where Sol's quality edge doesn't justify 2.5× the price.
 - Long-context work: the full ~1M-token window comes at this tier too.
 
 ## Specs & cost
 
 - **Context:** ~1.05M tokens, 128K max output (shared across the 5.6 family).
-- **Pricing:** $2.50 / 1M input and $15 / 1M output. Cached-input reads are 90%
-  cheaper; cache writes bill at 1.25× input.
+- **Pricing:** $2 / 1M input and $12 / 1M output, cut from $2.50 / $15 at launch.
+  Cached-input reads are 90% cheaper; cache writes bill at 1.25× input.
 
 > Benchmark notes: GPQA Diamond (92.5) is consistently reported across four
 > independent evaluations (Artificial Analysis, Requesty, Vellum, AnyCap); OpenAI
