@@ -5,6 +5,9 @@ provider: zhipu
 releaseDate: 2026-08-14
 contextWindow: 1000000
 modalities: [text]
+pricing:
+  inputPer1M: 1.4
+  outputPer1M: 4.4
 availability: [api, open-weights]
 strengths: [coding, agentic-workflows, security]
 officialDocs: https://docs.z.ai/guides/llm/glm-5.3
@@ -48,9 +51,9 @@ agentic coding and security work rather than a new pretrain.
 
 - **Architecture:** ~743B total parameters, MoE, ~40B active per token.
 - **Context:** 1M tokens.
-- **Pricing:** no per-token rate card. Access is bundled into the GLM Coding
-  Plan subscription, so it is deliberately **not** listed in this catalog's
-  price comparison.
+- **Pricing:** $1.40 / 1M input, $0.26 / 1M cached input, $4.40 / 1M output on Z.ai's
+  API, the same as GLM-5.4. At launch it came only with the GLM Coding Plan
+  subscription.
 - **Licence:** bespoke `glm-5.3` licence (MIT-style, plus a security-review
   condition for MaaS operators above $10B revenue). Weights on Hugging Face
   since August 28, 2026.

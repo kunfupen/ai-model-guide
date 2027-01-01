@@ -4,13 +4,13 @@ name: GLM-4.6
 provider: zhipu
 releaseDate: 2025-09-30
 contextWindow: 200000
-modalities: [text, vision]
+modalities: [text]
 pricing:
-  inputPer1M: 0.50
-  outputPer1M: 2.00
+  inputPer1M: 0.6
+  outputPer1M: 2.2
 availability: [api, open-weights]
 strengths: [coding, reasoning, open-weights]
-officialDocs: https://docs.bigmodel.cn/en
+officialDocs: https://docs.z.ai/guides/llm/glm-4.6
 supersededBy: zhipu-glm-5-4
 tweetIds: []
 benchmarks:
@@ -35,8 +35,10 @@ benchmarks:
     verified: false
 ---
 
-> Superseded by **GLM-5.2** (June 2026), which is both stronger and MIT-licensed.
-> GLM-4.6 remains a smaller, lighter option.
+> Superseded by newer GLM models. The current flagship is
+> **[GLM-5.4](/models/zhipu-glm-5-4)**. GLM-4.6 remains a smaller, lighter option,
+> but it reads text only. For images and video, use
+> [GLM-4.6V](/models/zhipu-glm-4-6v).
 
 ## When to reach for GLM-4.6
 
@@ -49,6 +51,12 @@ the closed frontier, plus deployment flexibility.
   alongside English.
 - Cost-sensitive coding assistants and structured-output workloads.
 - On-prem or regional deployments where data residency matters.
+
+## Specs & cost
+
+- **Context:** 200K tokens, up to 128K output.
+- **Pricing:** $0.60 / 1M input, $0.11 / 1M cached input, $2.20 / 1M output on Z.ai's
+  API.
 
 ## Prompt patterns that work well
 
@@ -68,5 +76,6 @@ the closed frontier, plus deployment flexibility.
 
 ## Official resources
 
+- [GLM-4.6 in Z.ai's docs](https://docs.z.ai/guides/llm/glm-4.6)
 - [BigModel platform docs](https://docs.bigmodel.cn/en)
 - [Zhipu AI on Hugging Face](https://huggingface.co/zai-org)
