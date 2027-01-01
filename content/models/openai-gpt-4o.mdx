@@ -8,7 +8,7 @@ modalities: [text, vision, audio]
 pricing:
   inputPer1M: 2.50
   outputPer1M: 10
-availability: [api, chatgpt, azure]
+availability: [api, azure]
 strengths: [multimodal, realtime-audio, general-purpose]
 officialDocs: https://platform.openai.com/docs/models/gpt-4o
 supersededBy: openai-gpt-6-2-sol
@@ -37,9 +37,13 @@ benchmarks:
 
 ## When to reach for GPT-4o
 
-GPT-4o was OpenAI's flagship before GPT-5 and remains a solid general-purpose pick —
-especially when you need native audio in addition to text and vision. The Realtime API
-runs on GPT-4o variants and is the standard choice for voice agents.
+> **Leaves the OpenAI API on January 14, 2027.** OpenAI already retired it from
+> ChatGPT on February 13, 2026. For API users it suggests moving to
+> **[GPT-6 Luna](/models/openai-gpt-6-luna)**. Don't start anything new on GPT-4o.
+
+GPT-4o was OpenAI's flagship before GPT-5: a general-purpose model with native audio
+in addition to text and vision. The Realtime API launched on GPT-4o variants. People
+chose it for:
 
 - Voice-first products (the Realtime API speaks and listens natively, no separate
   TTS/STT plumbing).
@@ -57,12 +61,13 @@ runs on GPT-4o variants and is the standard choice for voice agents.
 
 ## Realtime / voice
 
-The Realtime API is the most distinctive thing about GPT-4o today. It speaks with
+The Realtime API was the most distinctive thing about GPT-4o. It speaks with
 natural prosody, can be interrupted mid-sentence, and exposes audio events you can
 hook into for visualizations or function calls. Latency is the killer constraint —
 keep your server hops minimal.
 
 ## Official resources
 
+- [OpenAI API deprecations](https://developers.openai.com/api/docs/deprecations)
 - [GPT-4o model docs](https://platform.openai.com/docs/models/gpt-4o)
 - [Realtime API docs](https://platform.openai.com/docs/guides/realtime)

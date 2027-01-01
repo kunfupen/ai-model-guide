@@ -4,13 +4,13 @@ name: Muse Ember 1.1
 provider: meta
 releaseDate: 2026-12-08
 contextWindow: 1048576
-modalities: [text, vision]
+modalities: [text, vision, audio, video]
 pricing:
   inputPer1M: 0.07
   outputPer1M: 0.35
 availability: [api, vertex]
 strengths: [speed, cost-efficiency, agentic-tasks, long-context]
-officialDocs: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/meta/muse-ember-1-0
+officialDocs: https://dev.meta.ai/docs/muse-ember
 tweetIds: []
 benchmarks: []
 ---
@@ -37,19 +37,16 @@ Meta's small *open-weight* model.
 ## Specs & cost
 
 - **Model ID:** `muse-ember-1.1`.
-- **Context:** 1,048,576 tokens in, up to 524,288 out.
-- **Inputs:** text and image are confirmed. Some coverage also lists audio and
-  video input, which other sources don't, so they are not listed here.
+- **Context:** 1,048,576 tokens in, up to 524,288 out on Google Cloud.
+- **Inputs:** text, images, video, audio and PDF on Meta's own API, with text
+  output. Google Cloud accepts only text and images.
 - **Pricing:** $0.07 / 1M input, $0.35 / 1M output, $0.002 / 1M cached input.
-  It is **free on the Meta Model API until December 15, 2026**, and paid rates
-  start December 16.
+  Meta's free launch period ended on December 15, 2026.
 - **Availability:** the Meta Model API and Muse Code, plus Google Cloud,
   Cloudflare, Oracle, OpenRouter, Vercel and others. No open weights.
 
-> **These specs come from third parties.** Meta's own docs could not be read
-> from the environment that wrote this page. The model ID, context window and
-> price above are where several independent reports agree (MarkTechPost,
-> Dataconomy, DataStudios, ExplainX).
+> These come from Meta's own model docs and price list, and from Google Cloud's
+> page for the model, read through search results.
 
 ## Benchmark notes
 
@@ -58,4 +55,6 @@ Index score is on the [leaderboard](/leaderboard).
 
 ## Official resources
 
-- [Muse Ember on Google Cloud](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/meta/muse-ember-1-0)
+- [Muse Ember in Meta's docs](https://dev.meta.ai/docs/muse-ember)
+- [Meta Model API prices](https://dev.meta.ai/docs/pricing-rate-limits)
+- [Muse Ember 1.1 on Google Cloud](https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-ember-1-1)

@@ -4,13 +4,13 @@ name: GLM-5.3-Flash
 provider: zhipu
 releaseDate: 2026-08-26
 contextWindow: 1000000
-modalities: [text, vision]
+modalities: [text, vision, video]
 pricing:
   inputPer1M: 0.15
   outputPer1M: 0.5
 availability: [api, open-weights]
 strengths: [open-weights, cost-efficiency, coding]
-officialDocs: https://docs.z.ai
+officialDocs: https://docs.z.ai/guides/vlm/glm-5.3-flash
 tweetIds: []
 benchmarks: []
 ---
@@ -28,10 +28,8 @@ while its larger sibling [GLM-5.3](/models/zhipu-glm-5-3) does not.
 ## Specs & cost
 
 - **Architecture:** 320B-parameter mixture-of-experts, ~18B active per token.
-- **Context:** 1M tokens per Artificial Analysis and DeepInfra; OpenRouter
-  lists 1,310,720. The lower figure is recorded.
-- **Modalities:** text and image in, text out. Some listings also mention
-  video, which is not corroborated.
+- **Context:** 1M tokens, with up to 128K output.
+- **Inputs:** text, images, video and files, with text output.
 - **Pricing:** $0.15 / 1M input, $0.50 / 1M output at Z.ai's standard rate.
   Third-party hosts range from roughly half that to double.
 - **Licence:** MIT.
@@ -43,4 +41,5 @@ attributed to a first-party source.
 
 ## Official resources
 
-- [Z.ai docs](https://docs.z.ai)
+- [GLM-5.3-Flash in Z.ai's docs](https://docs.z.ai/guides/vlm/glm-5.3-flash)
+- [Z.ai pricing](https://z.ai/pricing)

@@ -4,11 +4,11 @@ name: Gemini 4 Carbon
 provider: google
 releaseDate: 2026-11-10
 contextWindow: 1048576
-modalities: [text, vision, video]
+modalities: [text, vision, audio, video]
 pricing:
   inputPer1M: 4
   outputPer1M: 20
-availability: [api, gemini-app]
+availability: [api, gemini-app, vertex]
 strengths: [reasoning, coding, agentic-tasks, long-context]
 officialDocs: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/
 tweetIds: []
@@ -35,20 +35,17 @@ Gemini API, which is the date used here.
 
 ## Specs & cost
 
-- **Model ID:** reported as `gemini-4-carbon`, following Argon's naming.
+- **Model ID:** `gemini-4-carbon`.
 - **Context:** 1,048,576 tokens, with output up to the full window.
-- **Inputs:** text, image and video, with text output. Two of three listings
-  also report audio and file input.
+- **Inputs:** text, images, audio, video and documents, with text output.
 - **Pricing:** **$4 / 1M input and $20 / 1M output**. The $2 / $10 introductory rate
   ended on November 30, 2026. Carbon is **not on the free tier**, and it uses more
   reasoning tokens per task than Argon did. Those are billed as output, so expect a
   higher cost per task.
 
-> **The context window and input types come from third parties.** Google's launch
-> post doesn't state them, and its model card could not be read from here. The
-> figures above are where Artificial Analysis, Vals AI and OpenRouter all agree;
-> they match Argon. The model ID is likewise reported rather than read from
-> Google's docs.
+> All of these come from Google: the price from its launch post, and the model ID,
+> limits and input types from its Google Cloud model page and DeepMind model card,
+> read through search results.
 
 ## Benchmark notes
 
@@ -59,3 +56,5 @@ Intelligence Index score is on the [leaderboard](/leaderboard).
 ## Official resources
 
 - [Gemini 4 Carbon is now available](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/)
+- [Gemini Carbon on Google Cloud](https://docs.cloud.google.com/gemini/platform/models/gemini/4-carbon)
+- [Gemini 4 Carbon model card](https://deepmind.google/models/model-cards/gemini-4-carbon/)

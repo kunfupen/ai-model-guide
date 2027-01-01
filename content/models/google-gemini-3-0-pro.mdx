@@ -1,71 +1,62 @@
 ---
 slug: google-gemini-3-0-pro
-name: Gemini 3.0 Pro
+name: Gemini 3 Pro
 provider: google
-releaseDate: 2026-03-15
-contextWindow: 2000000
+releaseDate: 2025-11-18
+contextWindow: 1048576
 modalities: [text, vision, audio, video]
 pricing:
-  inputPer1M: 2.00
-  outputPer1M: 15
-availability: [api, gemini-app, vertex]
+  inputPer1M: 2
+  outputPer1M: 12
+availability: [api]
 strengths: [reasoning, long-context, multimodal]
-officialDocs: https://ai.google.dev/gemini-api/docs/models
+officialDocs: https://blog.google/products/gemini/gemini-3/
 supersededBy: google-gemini-3-1-pro
 tweetIds: []
 benchmarks:
-  - name: MMLU
-    score: 92.0
-    max: 100
-    source: https://arxiv.org/abs/2009.03300
-    verified: false
-  - name: HumanEval
-    score: 95.0
-    max: 100
-    source: https://arxiv.org/abs/2107.03374
-    verified: false
   - name: SWE-bench Verified
-    score: 78.0
+    score: 76.2
     max: 100
-    source: https://www.swebench.com/
+    source: https://blog.google/products/gemini/gemini-3/
+    reportedBy: vendor
   - name: GPQA Diamond
-    score: 87.0
+    score: 91.9
     max: 100
-    source: https://arxiv.org/abs/2311.12022
-    verified: false
+    source: https://blog.google/products/gemini/gemini-3/
+    reportedBy: vendor
 ---
 
-## When to reach for Gemini 3.0 Pro
+## When to reach for Gemini 3 Pro
 
-Gemini 3.0 Pro is the successor to the 2.5 Pro family — Google's flagship across
-reasoning, coding, and multimodal tasks. The headline change is the 2M-token context
-window (double 2.5 Pro's), plus continued improvements to native multimodality and
-long-horizon reasoning.
+> **Shut down.** Google switched this preview off on March 9, 2026. Calls to
+> `gemini-3-pro-preview` now go to
+> **[Gemini 3.1 Pro](/models/google-gemini-3-1-pro)**, its successor at the same
+> price.
 
-- Tasks that exceeded 1M tokens of context in 2.5 Pro — entire monorepos, multi-hour
-  video transcripts, large document collections.
-- Heavy reasoning or agentic workloads where 2.5 Pro felt borderline.
-- Multimodal pipelines mixing video, audio, and text in a single call.
+Gemini 3 Pro (November 18, 2025) was the first model of Google's Gemini 3
+generation, offered as a preview for reasoning, coding and multimodal work. This
+page is kept for the record. For new work, start with
+[Gemini 4 Carbon](/models/google-gemini-4-carbon) or the cheaper
+[Gemini 4 Neon](/models/google-gemini-4-neon).
 
-For high-volume or latency-sensitive paths, Gemini 3.0 Flash (or sticking with 2.5
-Flash) is still the right call.
+## Specs & cost
 
-## Prompt patterns that work well
+- **Model ID:** `gemini-3-pro-preview`.
+- **Context:** 1,048,576 input tokens, up to 65,536 output.
+- **Inputs:** text, images, audio and video, with text output.
+- **Pricing:** $2 / 1M input and $12 / 1M output for prompts up to 200K tokens,
+  $4 / $18 above that.
 
-- **Lean on long context, but structure it.** Even at 2M tokens, prompt ordering
-  matters — task statement first, documents middle, task restated at the end.
-- **Use the reasoning controls.** Gemini 3 exposes thinking-budget controls; set
-  them based on whether the request is interactive or batch.
-- **Mix modalities deliberately.** Video + text reasoning works well; describe what
-  you want grounded in the video versus answered from general knowledge.
+> These come from Google's launch post, model page and changelog, read through
+> search results.
 
-## Long-context notes
+## Benchmark notes
 
-Per-token cost is the same regardless of input size up to 2M, but latency and time-
-to-first-token grow with input length. For interactive use cases over ~500k tokens,
-prefer Flash or pre-filter with retrieval.
+**SWE-bench Verified (76.2)** and **GPQA Diamond (91.9)** are Google's own launch
+figures.
 
 ## Official resources
 
-- [Gemini API docs](https://ai.google.dev/gemini-api/docs/models)
-- [Vertex AI Gemini docs](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models)
+- [Gemini 3 launch post](https://blog.google/products/gemini/gemini-3/)
+- [Gemini 3 Pro preview model page](https://ai.google.dev/gemini-api/docs/models/gemini-3-pro-preview)
+- [Gemini API changelog](https://ai.google.dev/gemini-api/docs/changelog)

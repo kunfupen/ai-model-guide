@@ -8,7 +8,7 @@ modalities: [text, vision, audio, video]
 pricing:
   inputPer1M: 1.25
   outputPer1M: 10
-availability: [api, gemini-app, vertex]
+availability: [api]
 strengths: [long-context, multimodal, reasoning]
 officialDocs: https://ai.google.dev/gemini-api/docs/models
 supersededBy: google-gemini-3-1-pro
@@ -37,10 +37,15 @@ benchmarks:
 
 ## When to reach for Gemini 2.5 Pro
 
-Gemini 2.5 Pro's defining feature is the 1M-token context window — and unlike many
-"long context" models, it actually uses what's in there. If your workload involves
-shoving a whole codebase, hours of transcripts, or many PDFs into a single prompt,
-Gemini is the natural pick.
+> **Retired.** Since December 1, 2026, Google answers API calls to `gemini-2.5-pro`
+> with [Gemini 3.8 Flash](/models/google-gemini-3-8-flash), at that model's price of
+> $1.50 / $7.50. Google Cloud listed October 20, 2026 as its retirement date. For a
+> Pro-tier model, use **[Gemini 3.1 Pro](/models/google-gemini-3-1-pro)** or the newer
+> **[Gemini 4 Carbon](/models/google-gemini-4-carbon)**.
+
+Gemini 2.5 Pro's defining feature was the 1M-token context window — and unlike many
+"long context" models, it actually used what was in there. It suited workloads that
+put a whole codebase, hours of transcripts, or many PDFs into a single prompt.
 
 - Repository-scale code understanding and refactoring.
 - Document analysis where the answer requires reasoning across hundreds of pages.
@@ -63,5 +68,6 @@ said, and how the two relate.
 
 ## Official resources
 
+- [Gemini API changelog](https://ai.google.dev/gemini-api/docs/changelog)
 - [Gemini API docs](https://ai.google.dev/gemini-api/docs/models)
 - [Vertex AI Gemini docs](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models)

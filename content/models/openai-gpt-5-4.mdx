@@ -2,8 +2,8 @@
 slug: openai-gpt-5-4
 name: GPT-5.4
 provider: openai
-releaseDate: 2026-05-28
-contextWindow: 272000
+releaseDate: 2026-03-05
+contextWindow: 1050000
 modalities: [text, vision]
 pricing:
   inputPer1M: 2.5
@@ -26,7 +26,10 @@ benchmarks:
 
 ## When to reach for GPT-5.4
 
-GPT-5.4 is a frontier model that unifies recent advances in reasoning, coding,
+> Superseded by **[GPT-6.2 Sol](/models/openai-gpt-6-2-sol)** (November 17, 2026),
+> which costs less: $2 / $10 against $2.50 / $15.
+
+GPT-5.4 (March 5, 2026) unified OpenAI's advances in reasoning, coding,
 and agentic workflows into a single model. It folds in the industry-leading
 coding ability of GPT-5.3-Codex while improving how the model works across
 tools, software environments, and professional tasks (spreadsheets,
@@ -35,13 +38,13 @@ presentations, documents).
 - Hard reasoning and multi-step coding where you want one model that's strong
   at both.
 - Agentic, tool-using workflows across software environments.
-- Long-context work: the standard window is 272K tokens, with an experimental
-  ~1M-token mode you enable explicitly via context/auto-compact settings.
+- Long-context work: the API takes up to 1.05M tokens, though prompts over 272K
+  cost more.
 
 ## Specs & cost
 
-- **Context:** 272K standard (experimental ~1.05M when explicitly configured),
-  128K max output.
+- **Context:** 1,050,000 tokens in the API, 128K max output. Codex uses 272K as
+  standard, with the larger window as an experimental setting.
 - **Pricing:** $2.50 / 1M input and $15 / 1M output. Note prompts over 272K
   input tokens are billed at 2× input / 1.5× output for the session. A higher-end
   **GPT-5.4 Pro** variant also exists at a premium.

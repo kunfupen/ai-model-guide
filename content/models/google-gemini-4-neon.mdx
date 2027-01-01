@@ -4,13 +4,13 @@ name: Gemini 4 Neon
 provider: google
 releaseDate: 2026-11-18
 contextWindow: 1048576
-modalities: [text, vision]
+modalities: [text, vision, audio, video]
 pricing:
   inputPer1M: 3
   outputPer1M: 15
-availability: [api, gemini-app]
+availability: [api, gemini-app, vertex]
 strengths: [reasoning, coding, agentic-tasks, long-context]
-officialDocs: https://ai.google.dev/gemini-api/docs/models
+officialDocs: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/
 tweetIds: []
 benchmarks: []
 ---
@@ -36,16 +36,19 @@ Google has not said it replaces Carbon, so both stay current here.
 
 - **Model ID:** `gemini-4-neon`, as reported by API listings and launch
   coverage.
-- **Context:** 1,048,576 tokens. Listings give up to 65,536 output tokens.
+- **Context:** 1,048,576 tokens, shared by input, thinking and output. A normal
+  request writes up to 65,536 tokens. Longer answers need Google's "long decodes"
+  feature.
+- **Inputs:** text, images, audio, video, PDF and Office files, with text output.
 - **Pricing:** $3 / 1M input, $15 / 1M output (thinking tokens bill as output),
   $0.15 / 1M implicitly cached input. No free API tier. Batch and long-context
   rates are not confirmed yet.
-- **Availability:** the Gemini API in Google AI Studio, Gemini for business, and
-  the Gemini app and Antigravity for paid subscribers.
+- **Availability:** the Gemini API in Google AI Studio, Google Cloud, Gemini for
+  business, and the Gemini app and Antigravity for paid subscribers.
 
-> **These specs come from third parties.** Google's blog and docs can't be
-> reached from the environment that wrote this page. The model ID, context
-> window and price above are where several independent listings agree.
+> **The model ID and price come from third parties**, where several independent
+> listings agree. The limits and input types are from Google's own Cloud docs and
+> model card, read through search results.
 
 ## Benchmark notes
 
@@ -55,4 +58,6 @@ from here.
 
 ## Official resources
 
-- [Gemini API models](https://ai.google.dev/gemini-api/docs/models)
+- [Introducing Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)
+- [Gemini Neon on Google Cloud](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-neon)
+- [Gemini 4 Neon model card](https://deepmind.google/models/model-cards/gemini-4-neon/)

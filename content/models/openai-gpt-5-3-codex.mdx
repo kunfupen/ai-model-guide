@@ -2,13 +2,13 @@
 slug: openai-gpt-5-3-codex
 name: GPT-5.3-Codex
 provider: openai
-releaseDate: 2026-05-21
+releaseDate: 2026-02-05
 contextWindow: 400000
-modalities: [text]
+modalities: [text, vision]
 pricing:
   inputPer1M: 1.75
   outputPer1M: 14
-availability: [api, chatgpt]
+availability: [api]
 strengths: [coding, agentic-tasks, reasoning]
 officialDocs: https://developers.openai.com/api/docs/models/gpt-5.3-codex
 supersededBy: openai-gpt-6-2-sol
@@ -22,10 +22,14 @@ benchmarks:
 
 ## When to reach for GPT-5.3-Codex
 
-GPT-5.3-Codex is OpenAI's most advanced agentic coding model — the first to
-combine the Codex and GPT-5 training stacks, pairing frontier software-engineering
-performance with broader reasoning and professional knowledge. It powers Codex
-and is built for long-running, tool-using development work.
+> **Leaves the OpenAI API on April 1, 2027.** OpenAI names
+> **[GPT-6.2 Sol](/models/openai-gpt-6-2-sol)** as the replacement. People signed in
+> to Codex with ChatGPT lost access on May 26, 2026.
+
+GPT-5.3-Codex (February 5, 2026) was OpenAI's most advanced agentic coding model at
+launch — the first to combine the Codex and GPT-5 training stacks, pairing frontier
+software-engineering performance with broader reasoning and professional knowledge.
+It powered Codex and was built for long-running, tool-using development work.
 
 - Long-horizon coding agents: debugging, deployment, iterative product work.
 - Tasks that benefit from interactive steering mid-execution.
@@ -35,6 +39,7 @@ and is built for long-running, tool-using development work.
 ## Specs & cost
 
 - **Context:** 400K tokens, 128K max output.
+- **Inputs:** text and images, with text output.
 - **Reasoning effort:** low, medium, high, and xhigh settings.
 - **Pricing:** $1.75 / 1M input ($0.175 cached) and $14 / 1M output.
 - **Knowledge cutoff:** August 31, 2025.
@@ -46,5 +51,6 @@ and is built for long-running, tool-using development work.
 
 ## Official resources
 
+- [OpenAI API deprecations](https://developers.openai.com/api/docs/deprecations)
 - [GPT-5.3-Codex model docs](https://developers.openai.com/api/docs/models/gpt-5.3-codex)
 - [Codex pricing](https://developers.openai.com/codex/pricing)

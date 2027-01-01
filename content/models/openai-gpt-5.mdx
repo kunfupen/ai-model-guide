@@ -8,7 +8,7 @@ modalities: [text, vision]
 pricing:
   inputPer1M: 1.25
   outputPer1M: 10
-availability: [api, chatgpt, azure]
+availability: [azure]
 strengths: [coding, reasoning, agentic-tasks]
 officialDocs: https://platform.openai.com/docs/models
 supersededBy: openai-gpt-6-2-sol
@@ -37,17 +37,22 @@ benchmarks:
 
 ## When to reach for GPT-5
 
-GPT-5 is OpenAI's flagship — the model to use when answer quality matters more than
-per-token cost. It's particularly strong on extended reasoning and multi-step coding
-tasks where smaller models miss context.
+> **No longer in OpenAI's own API or ChatGPT.** OpenAI retired GPT-5 from ChatGPT on
+> February 13, 2026 and scheduled its API shutdown for December 11, 2026. Microsoft
+> Azure still offers it for now. Use
+> **[GPT-6.2 Sol](/models/openai-gpt-6-2-sol)** instead.
+
+GPT-5 was OpenAI's flagship when it launched in August 2025 — the model to use when
+answer quality mattered more than per-token cost. It's particularly strong on
+extended reasoning and multi-step coding tasks where smaller models miss context.
 
 - Hard reasoning problems where chain-of-thought depth pays off.
 - Complex code-generation and refactoring across many files.
 - Agentic workflows that need to plan, call tools, and recover from errors over
   many turns.
 
-For high-throughput or latency-sensitive paths, the GPT-5 mini and nano variants (or
-GPT-4o) are usually the better fit.
+Smaller GPT-5 mini and nano versions covered high-throughput and latency-sensitive
+work.
 
 ## Prompt patterns that work well
 
@@ -66,5 +71,6 @@ selection quality drops with too many similar-purpose tools.
 
 ## Official resources
 
+- [OpenAI API deprecations](https://developers.openai.com/api/docs/deprecations)
 - [OpenAI platform docs](https://platform.openai.com/docs/models)
 - [OpenAI cookbook](https://github.com/openai/openai-cookbook)

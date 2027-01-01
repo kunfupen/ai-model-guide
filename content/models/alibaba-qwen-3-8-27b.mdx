@@ -3,11 +3,14 @@ slug: alibaba-qwen-3-8-27b
 name: Qwen3.8-27B
 provider: alibaba
 releaseDate: 2026-08-14
-contextWindow: 256000
-modalities: [text, vision]
+contextWindow: 262144
+modalities: [text, vision, video]
+pricing:
+  inputPer1M: 0.5
+  outputPer1M: 3
 availability: [open-weights, api]
 strengths: [open-weights, multimodal, on-device]
-officialDocs: https://huggingface.co/Qwen
+officialDocs: https://huggingface.co/Qwen/Qwen3.8-27B
 tweetIds: []
 benchmarks: []
 ---
@@ -23,22 +26,29 @@ licence, which makes it one of the more consequential local-AI releases of 2026.
   licences.
 - Fine-tuning on your own data, where 27B is large enough to be capable and small
   enough to train affordably.
-- Multimodal work locally: text and image input.
+- Multimodal work locally: text, image and video input.
 
 For frontier quality, **[Qwen4-Max](/models/alibaba-qwen-4-max)** is the hosted flagship; for a newer open-weight model, see **[Qwen4-35B-A3B](/models/alibaba-qwen-4-35b-a3b)**.
 
 ## Specs
 
 - **Parameters:** ~27B.
-- **Context:** 256K tokens.
+- **Context:** 262,144 tokens as released. YaRN scaling extends it to 1M, and
+  Alibaba's hosted version offers the full 1M.
+- **Inputs:** text, images and video, with text output.
+- **Pricing:** $0.50 / 1M input, $3 / 1M output on Alibaba's own API
+  (International region). Other hosts set their own rates, or you can run it
+  yourself.
 - **Licence:** Apache 2.0 (open weights).
 - **Availability:** downloadable weights, plus hosted options from several providers.
 
-> No per-token pricing — you host it. Hosted-inference rates vary by provider.
-> Benchmark scores intentionally omitted: no figures on this catalog's tracked
-> benchmarks had been published in comparable form at the time of writing.
+> The context, inputs and price come from the model card and Alibaba's Model Studio
+> docs, read through search results. Benchmark scores are intentionally omitted: no
+> figures on this catalog's tracked benchmarks had been published in comparable
+> form at the time of writing.
 
 ## Official resources
 
-- [Qwen on Hugging Face](https://huggingface.co/Qwen)
+- [Qwen3.8-27B on Hugging Face](https://huggingface.co/Qwen/Qwen3.8-27B)
+- [Qwen3.8-27B in Model Studio](https://www.alibabacloud.com/help/en/model-studio/qwen3-8-27b)
 - [Qwen](https://qwen.ai)

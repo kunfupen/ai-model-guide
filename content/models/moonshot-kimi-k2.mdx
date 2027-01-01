@@ -8,7 +8,7 @@ modalities: [text]
 pricing:
   inputPer1M: 0.60
   outputPer1M: 2.50
-availability: [api, open-weights]
+availability: [open-weights]
 strengths: [coding, agentic-tasks, open-weights]
 officialDocs: https://platform.moonshot.ai/docs
 supersededBy: moonshot-kimi-k3-1-pro
@@ -40,15 +40,19 @@ benchmarks:
 
 ## When to reach for Kimi K2
 
-Kimi K2 is Moonshot AI's flagship open-weights model — a 1T-parameter mixture-of-experts
-(roughly 32B active per token) released as a permissive open release. It's a serious
-alternative to closed-frontier models for teams that want strong coding and agentic
-capability without sending tokens to a US-hosted API.
+> **No longer on Moonshot's own API.** Moonshot has retired the K2 series there. The
+> open weights are still available to run yourself. Its current flagship is
+> **[Kimi K3.1 Pro](/models/moonshot-kimi-k3-1-pro)**.
+
+Kimi K2 (July 2025) was Moonshot AI's flagship open-weights model at launch — a
+1T-parameter mixture-of-experts (roughly 32B active per token) released as a
+permissive open release. It was a serious alternative to closed-frontier models for
+teams that wanted strong coding and agentic capability without sending tokens to a
+US-hosted API.
 
 - Open-weights deployments where you can't or won't use a US API provider.
 - Code generation and agentic loops where Moonshot's tool-use post-training shines.
-- Cost-sensitive workloads — Moonshot's hosted pricing is well below the closed
-  frontier, and self-hosted is cheaper still.
+- Cost-sensitive workloads, where self-hosting pays off.
 
 ## Prompt patterns that work well
 
@@ -61,12 +65,10 @@ capability without sending tokens to a US-hosted API.
 
 ## Hosted vs self-hosted
 
-You can use K2 three ways:
+With Moonshot's hosted API closed to K2, two ways are left:
 
-1. **Moonshot's hosted API** — easiest path, OpenAI-compatible endpoints.
-2. **Inference providers** (Together, Fireworks, Groq, etc.) — comparable pricing,
-   different latency profiles.
-3. **Self-hosted** — the MoE architecture means inference is heavier than a dense
+1. **Inference providers**, where they still carry it. Prices and speed vary.
+2. **Self-hosted** — the MoE architecture means inference is heavier than a dense
    30B-class model; budget GPU memory accordingly.
 
 ## Official resources
