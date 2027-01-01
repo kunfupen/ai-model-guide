@@ -4,11 +4,11 @@ name: Gemini Helium
 provider: google
 releaseDate: 2026-12-18
 contextWindow: 1048576
-modalities: [text, vision]
+modalities: [text, vision, audio, video]
 pricing:
   inputPer1M: 1.5
   outputPer1M: 7.5
-availability: [api, gemini-app]
+availability: [api, gemini-app, vertex]
 strengths: [coding, agentic-tasks, cost-efficiency, speed, long-context]
 officialDocs: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/
 tweetIds: []
@@ -32,19 +32,20 @@ so the same job costs less.
 
 ## Specs & cost
 
-- **Model ID:** reported as `gemini-helium` by API listings.
-- **Context:** 1,048,576 tokens, with up to 65,536 output tokens per listings.
+- **Model ID:** `gemini-helium`.
+- **Context:** 1,048,576 tokens, shared by input, thinking and output. A normal
+  request writes up to 65,536 tokens. Longer answers need Google's "long decodes"
+  feature.
+- **Inputs:** text, images, audio, video, PDF and Office files, with text output.
 - **Pricing:** $1.50 / 1M input, $7.50 / 1M output, the same as Hydrogen.
   Because it uses fewer output tokens per task, the cost per task is lower.
-- **Availability:** the Gemini API, Google AI Studio, Antigravity, Gemini for
-  business, the Gemini app, and AI Mode in Search for AI Pro and Ultra
+- **Availability:** the Gemini API, Google AI Studio, Google Cloud, Antigravity,
+  Gemini for business, the Gemini app, and AI Mode in Search for AI Pro and Ultra
   subscribers.
 
-> **Partly third-party.** Google's launch post gives the price and the 1M
-> context. The exact token count, output limit and model ID come from API
-> listings (OpenRouter, Artificial Analysis), because Google's docs could not be
-> read from the environment that wrote this page. One listing shows a $1.10
-> input price. That conflicts with Google's own figure and is not used.
+> All of these come from Google: the price from its launch post, and the model ID,
+> limits and input types from its Google Cloud model page and DeepMind model card,
+> read through search results.
 
 ## Benchmark notes
 
@@ -54,3 +55,5 @@ testing on its own intelligence score, which is not a tracked benchmark.
 ## Official resources
 
 - [Gemini Helium: fast AI for high-volume workloads](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)
+- [Gemini Helium on Google Cloud](https://docs.cloud.google.com/gemini/platform/models/gemini/helium)
+- [Gemini Helium model card](https://deepmind.google/models/model-cards/gemini-helium/)

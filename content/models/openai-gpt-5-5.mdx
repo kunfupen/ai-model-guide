@@ -3,7 +3,7 @@ slug: openai-gpt-5-5
 name: GPT-5.5
 provider: openai
 releaseDate: 2026-04-23
-contextWindow: 400000
+contextWindow: 1050000
 modalities: [text, vision]
 pricing:
   inputPer1M: 5
@@ -65,6 +65,12 @@ For high-throughput or latency-sensitive paths, the lighter GPT-5.5 Instant / mi
 variants are the better fit. GPT-5.5 Instant was ChatGPT's default until the 5.6
 family replaced it.
 
+## Specs & cost
+
+- **Context:** 1,050,000 tokens in the API, 128K max output. In Codex the window is
+  400K.
+- **Pricing:** $5 / 1M input, $30 / 1M output.
+
 ## Prompt patterns that work well
 
 - **Trust it to think.** GPT-5.5 does its best work when you describe the goal and
@@ -82,5 +88,6 @@ drops with too many similar-purpose tools.
 
 ## Official resources
 
+- [GPT-5.5 model docs](https://developers.openai.com/api/docs/models/gpt-5.5)
 - [OpenAI platform docs](https://platform.openai.com/docs/models)
 - [OpenAI cookbook](https://github.com/openai/openai-cookbook)

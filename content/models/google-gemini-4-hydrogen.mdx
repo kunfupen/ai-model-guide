@@ -4,11 +4,11 @@ name: Gemini 4 Hydrogen
 provider: google
 releaseDate: 2026-11-12
 contextWindow: 1048576
-modalities: [text, vision]
+modalities: [text, vision, audio, video]
 pricing:
   inputPer1M: 1.5
   outputPer1M: 7.5
-availability: [api, gemini-app]
+availability: [api, gemini-app, vertex]
 strengths: [coding, agentic-tasks, cost-efficiency, long-context]
 officialDocs: https://deepmind.google/models/model-cards/gemini-4-hydrogen/
 supersededBy: google-gemini-helium
@@ -39,19 +39,17 @@ Gemini app and Google Search.
 
 ## Specs & cost
 
-- **Model ID:** `gemini-4-hydrogen`, as reported by launch coverage and API
-  listings.
-- **Context:** 1,048,576 tokens.
+- **Model ID:** `gemini-4-hydrogen`.
+- **Context:** 1,048,576 tokens, shared by input, thinking and output.
+- **Inputs:** text, images, audio, video, PDF and Office files, with text output.
 - **Pricing:** $1.50 / 1M input, $7.50 / 1M output, $0.075 / 1M cached input.
   That matches Gemini 3.8 Flash's standard rate. Batch and Flex run at half the
   standard rate.
 - **Knowledge cutoff:** reported as March 2026.
 
-> **These specs come from third parties.** Google's blog and docs could not be
-> reached from the environment that wrote this page. The model ID, context
-> window and price above are where several independent listings agree. Output
-> limits conflict between listings (65,536 against the full window), so none is
-> given here.
+> **The price and knowledge cutoff come from third parties**, where several
+> independent listings agree. The model ID, context window and input types are
+> from Google's own Cloud docs and model card, read through search results.
 
 ## Benchmark notes
 
@@ -64,3 +62,4 @@ circulation trace to blogs without a clear source. Artificial Analysis rates it
 
 - [Gemini 4 Hydrogen model card](https://deepmind.google/models/model-cards/gemini-4-hydrogen/)
 - [Introducing Gemini 4 Hydrogen](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/)
+- [Gemini Hydrogen on Google Cloud](https://docs.cloud.google.com/gemini/platform/models/gemini/4-hydrogen)

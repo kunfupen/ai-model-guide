@@ -2,8 +2,8 @@
 slug: anthropic-claude-4-7-opus
 name: Claude Opus 4.7
 provider: anthropic
-releaseDate: 2026-02-01
-contextWindow: 200000
+releaseDate: 2026-04-16
+contextWindow: 1000000
 modalities: [text, vision]
 pricing:
   inputPer1M: 5
@@ -54,6 +54,14 @@ agentic workflows, and code generation. Reach for it when:
 
 For high-volume or latency-sensitive workloads, Sonnet 4.6 is usually the better fit.
 
+## Specs & cost
+
+- **Model ID:** `claude-opus-4-7`.
+- **Context:** 1M tokens, up to 128K output.
+- **Pricing:** $5 / 1M input, $25 / 1M output.
+- **Release date:** April 16, 2026.
+- **Retirement:** not sooner than April 16, 2027.
+
 ## Prompt patterns that work well
 
 - **Be explicit about the deliverable.** Opus will happily over-deliver if you don't
@@ -75,5 +83,6 @@ focused sub-tasks rather than one monolithic prompt; intermediate checkpoints re
 
 ## Official resources
 
+- [Claude Opus 4.7 overview](https://platform.claude.com/docs/en/models/opus-4-7/overview)
 - [Anthropic model docs](https://docs.anthropic.com/en/docs/about-claude/models)
 - [Anthropic cookbook](https://github.com/anthropics/anthropic-cookbook)

@@ -4,7 +4,7 @@ name: Qwen4-Max
 provider: alibaba
 releaseDate: 2026-11-16
 contextWindow: 1000000
-modalities: [text, vision]
+modalities: [text, vision, video]
 pricing:
   inputPer1M: 1.5
   outputPer1M: 4.5
@@ -26,7 +26,7 @@ November 11.
   window of up to one million tokens.
 - Workloads where token efficiency matters: Alibaba says it uses fewer tokens
   than Qwen3.8-Max on comparable tasks.
-- Image input is built in.
+- Image and video input is built in. A video can be up to two hours long.
 
 It is **not open weights**. For a Qwen 4 model you can run yourself, use
 [Qwen4-35B-A3B](/models/alibaba-qwen-4-35b-a3b), released December 4, 2026.
@@ -36,12 +36,14 @@ It is **not open weights**. For a Qwen 4 model you can run yourself, use
 - **Model ID:** `qwen4-max`. The earlier `qwen4-max-preview` ID is retired.
 - **Architecture:** mixture-of-experts, 2.4 trillion total parameters.
 - **Context:** up to 1,000,000 tokens.
+- **Inputs:** text, images and video, with text output.
 - **Availability:** QwenCloud, plus Alibaba's QwenWork and QwenStudio.
 - **Pricing:** $1.50 / 1M input, $4.50 / 1M output in Alibaba's International
   region (Singapore). Its Global region is slightly cheaper, at $1.413 / $4.24.
 
-> The model ID and price come from Alibaba's Model Studio docs, read through
-> search results. The other specs come from launch coverage of its announcement.
+> The model ID, price and input types come from Alibaba's Model Studio docs, read
+> through search results. The other specs come from launch coverage of its
+> announcement.
 
 ## Benchmark notes
 

@@ -4,13 +4,13 @@ name: GLM-5.4
 provider: zhipu
 releaseDate: 2026-12-02
 contextWindow: 1000000
-modalities: [text, vision]
+modalities: [text, vision, video]
 pricing:
   inputPer1M: 1.4
   outputPer1M: 4.4
 availability: [api, open-weights]
 strengths: [coding, agentic-workflows, reasoning, open-weights]
-officialDocs: https://docs.z.ai/guides/overview/pricing
+officialDocs: https://docs.z.ai/guides/llm/glm-5.4
 tweetIds: []
 benchmarks: []
 ---
@@ -24,7 +24,7 @@ model, which runs some layers twice to get more out of the same parameters.
 - Coding agents and long-horizon tool use, the same jobs as GLM-5.3, at the
   same API price.
 - Tunable reasoning: a `reasoning_effort` setting with low, high and max levels.
-- Mixed inputs: it takes images as well as text.
+- Mixed inputs: it takes images, video and files as well as text.
 - Self-hosting, now that the weights are out.
 
 Z.ai warns that it can **overthink**, writing very long reasoning chains, so
@@ -37,8 +37,8 @@ used here.
 ## Specs & cost
 
 - **Model ID:** `glm-5.4`.
-- **Context:** 1M tokens, with up to about 128K output tokens. Listings give
-  128,000 or 131,072.
+- **Context:** 1M tokens, with up to 131,072 output tokens (65,536 by default).
+- **Inputs:** text, images, video and files, with text output.
 - **Pricing:** $1.40 / 1M input, $0.26 / 1M cached input, $4.40 / 1M output.
   That is the same rate as GLM-5.3's API. Third-party hosts charge differently.
 - **Architecture:** about 754B total parameters.
@@ -48,10 +48,10 @@ used here.
   review before commercial use. Z.ai first set that line at $10 billion and
   lowered it the same day, so check the current text.
 
-> **These specs come from third parties.** Z.ai's docs could not be read from
-> the environment that wrote this page. The model ID, context window and price
-> are where several independent reports agree (OpenRouter, Opper, AlphaSignal,
-> i10x). So are the size, weights and licence (OpenTools, CellCog, Flavio Copes).
+> **The size, weights and licence come from third parties**, where several
+> independent reports agree (OpenTools, CellCog, Flavio Copes). The model ID,
+> limits, input types and price are from Z.ai's own docs and price list, read
+> through search results.
 
 ## Benchmark notes
 
@@ -60,4 +60,5 @@ to Z.ai's own launch table.
 
 ## Official resources
 
+- [GLM-5.4 in Z.ai's docs](https://docs.z.ai/guides/llm/glm-5.4)
 - [Z.ai pricing](https://docs.z.ai/guides/overview/pricing)

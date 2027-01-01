@@ -5,6 +5,9 @@ provider: zhipu
 releaseDate: 2025-12-08
 contextWindow: 128000
 modalities: [text, vision, video]
+pricing:
+  inputPer1M: 0.3
+  outputPer1M: 0.9
 availability: [api, open-weights]
 strengths: [multimodal, agentic-tasks, open-weights]
 officialDocs: https://github.com/zai-org/GLM-V
@@ -32,6 +35,8 @@ document pages, rather than passing text descriptions back and forth.
 - **Architecture:** 106B parameters.
 - **Context:** 128K tokens.
 - **Modalities:** text, image and video in.
+- **Pricing:** $0.30 / 1M input, $0.05 / 1M cached input, $0.90 / 1M output on Z.ai's
+  API.
 - **Licence:** MIT.
 
 ## Benchmark notes
@@ -42,5 +47,6 @@ rather than filled with a plausible-looking guess.
 
 ## Official resources
 
+- [GLM-4.6V in Z.ai's docs](https://docs.z.ai/guides/vlm/glm-4.6v)
 - [GLM-V on GitHub](https://github.com/zai-org/GLM-V)
 - [Z.ai announcement](https://x.com/Zai_org/status/1998003287216517345)

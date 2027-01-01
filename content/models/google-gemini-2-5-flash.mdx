@@ -8,10 +8,10 @@ modalities: [text, vision, audio]
 pricing:
   inputPer1M: 0.30
   outputPer1M: 2.50
-availability: [api, gemini-app, vertex]
+availability: [api]
 strengths: [speed, cost-efficiency, long-context]
 officialDocs: https://ai.google.dev/gemini-api/docs/models
-supersededBy: google-gemini-helium
+supersededBy: google-gemini-3-5-flash-lite
 tweetIds: []
 benchmarks:
   - name: MMLU
@@ -37,9 +37,14 @@ benchmarks:
 
 ## When to reach for Gemini 2.5 Flash
 
-Flash is the sweet spot of the Gemini lineup: same 1M-token context window as Pro at
-a fraction of the price. For long-context tasks that don't need Pro's reasoning depth,
-it's hard to beat on cost-per-token.
+> **Retired.** Since December 1, 2026, Google answers API calls to `gemini-2.5-flash`
+> with **[Gemini 3.5 Flash-Lite](/models/google-gemini-3-5-flash-lite)**, at that
+> model's price, also $0.30 / $2.50. Google Cloud listed October 20, 2026 as its
+> retirement date.
+
+Gemini 2.5 Flash was the sweet spot of its generation: the same 1M-token context
+window as Pro at a fraction of the price. For long-context tasks that didn't need
+Pro's reasoning depth, it was hard to beat on cost-per-token.
 
 - Bulk summarization or extraction over large corpora.
 - Retrieval-augmented pipelines where you'd rather pay for context than embed
@@ -63,5 +68,6 @@ becomes a serious alternative to building a vector store.
 
 ## Official resources
 
+- [Gemini API changelog](https://ai.google.dev/gemini-api/docs/changelog)
 - [Gemini API docs](https://ai.google.dev/gemini-api/docs/models)
 - [Vertex AI Gemini docs](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models)

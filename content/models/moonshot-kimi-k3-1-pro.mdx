@@ -4,13 +4,13 @@ name: Kimi K3.1 Pro
 provider: moonshot
 releaseDate: 2026-10-23
 contextWindow: 1048576
-modalities: [text, vision]
+modalities: [text, vision, video]
 pricing:
   inputPer1M: 2
   outputPer1M: 10
 availability: [api, open-weights]
 strengths: [reasoning, coding, agentic-tasks]
-officialDocs: https://platform.moonshot.ai/docs
+officialDocs: https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart
 tweetIds: []
 benchmarks: []
 ---
@@ -39,6 +39,8 @@ If price matters most, look at [Kimi K3.2 Flash](/models/moonshot-kimi-k3-2-flas
 - **Architecture:** sparse MoE, ~2.8T total parameters (Moonshot calls it
   "3T-class"), ~104B active per token.
 - **Context:** 1,048,576 tokens.
+- **Inputs:** text, images and video, with text output. The videos in one request
+  can run to 500 seconds in total.
 - **Pricing:** $2 / 1M input, $0.20 / 1M cached input, $10 / 1M output.
   Third-party hosts list different rates.
 
@@ -51,4 +53,5 @@ score is on the [leaderboard](/leaderboard).
 
 ## Official resources
 
+- [Kimi K3.1 Pro quickstart](https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart)
 - [Moonshot AI platform docs](https://platform.moonshot.ai/docs)
